@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://514v76crwt5w"
-path.s3tc="res://.godot/imported/asphalt_attributes.png-5a1fb615577c82721c88e85f81b7f877.s3tc.ctex"
+uid="uid://bsd61tbw5ubfi"
+path.s3tc="res://.godot/imported/terrain_heightmap_minified.png-f10ded6a4f4c6758f8f2aa96f7457e21.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://levels/1_3maze/asphalt_attributes.png"
-dest_files=["res://.godot/imported/asphalt_attributes.png-5a1fb615577c82721c88e85f81b7f877.s3tc.ctex"]
+source_file="res://levels/2_3maze/terrain_heightmap_minified.png"
+dest_files=["res://.godot/imported/terrain_heightmap_minified.png-f10ded6a4f4c6758f8f2aa96f7457e21.s3tc.ctex"]
 
 [params]
 

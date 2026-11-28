@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckvy7qh0lpdyf"
-path.s3tc="res://.godot/imported/start_asphalt_state.png-bded1a3dd2cffb4416d5991c8b7ceecf.s3tc.ctex"
+uid="uid://dn1gapi2huj42"
+path.s3tc="res://.godot/imported/target_asphalt_state.png-09f3074e403f8ad382b0200e10a6d1da.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://levels/1_3maze/start_asphalt_state.png"
-dest_files=["res://.godot/imported/start_asphalt_state.png-bded1a3dd2cffb4416d5991c8b7ceecf.s3tc.ctex"]
+source_file="res://levels/2_3maze/target_asphalt_state.png"
+dest_files=["res://.godot/imported/target_asphalt_state.png-09f3074e403f8ad382b0200e10a6d1da.s3tc.ctex"]
 
 [params]
 

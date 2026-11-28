@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ykeeoj3enwrc"
-path.s3tc="res://.godot/imported/terrain_heightmap.png-454fe8c9c495f3b3d9bdd54c86ac78bc.s3tc.ctex"
+uid="uid://di11002gxslyd"
+path.s3tc="res://.godot/imported/terrain_normalmap_minified.png-8029c6f4f925c09ec2c731947633ecb7.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://levels/1_3maze/terrain_heightmap.png"
-dest_files=["res://.godot/imported/terrain_heightmap.png-454fe8c9c495f3b3d9bdd54c86ac78bc.s3tc.ctex"]
+source_file="res://levels/2_3maze/terrain_normalmap_minified.png"
+dest_files=["res://.godot/imported/terrain_normalmap_minified.png-8029c6f4f925c09ec2c731947633ecb7.s3tc.ctex"]
 
 [params]
 
