@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://tghqcuq3u1me" path="res://textures/gravel-seamless.png" id="9_x7m7s"]
 [ext_resource type="Material" uid="uid://bowh8im433dol" path="res://materials/smoke-material.tres" id="11_3buat"]
 [ext_resource type="Script" uid="uid://c6xgcwp5vvv3w" path="res://UI/visual_elements/empty_indicator.gd" id="11_brqia"]
+[ext_resource type="AudioStream" uid="uid://lhibtu62nto8" path="res://audio/gravel_dump_1.wav" id="12_tiei4"]
+[ext_resource type="AudioStream" uid="uid://jpgyhrn4m3c4" path="res://audio/gravel_dump_2.wav" id="13_lntbb"]
+[ext_resource type="AudioStream" uid="uid://d0j6qpoya3ope" path="res://audio/gravel_dump_3.wav" id="14_m3ic4"]
+[ext_resource type="AudioStream" uid="uid://cchbmjfgwgwj2" path="res://audio/gravel_continous.wav" id="15_fdvqs"]
 
 [sub_resource type="Gradient" id="Gradient_f1fbw"]
 
@@ -74,6 +78,18 @@ region = Rect2(253.827, 255.325, 133.757, 70.689)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5j0fq"]
 size = Vector3(3, 0.345, 1.125)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_n61qq"]
+random_pitch = 1.0195388
+streams_count = 3
+stream_0/stream = ExtResource("12_tiei4")
+stream_1/stream = ExtResource("13_lntbb")
+stream_2/stream = ExtResource("14_m3ic4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rlj78"]
+random_pitch = 1.0145453
+streams_count = 1
+stream_0/stream = ExtResource("15_fdvqs")
 
 [node name="Dumptruck" type="CharacterBody3D" unique_id=50967490 groups=["BombActivator", "RoadworkTool"]]
 collision_layer = 3
@@ -181,6 +197,18 @@ script = ExtResource("11_brqia")
 [node name="ForwardShapeCast" type="ShapeCast3D" parent="." unique_id=684105413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6777513, 7.636658)
 shape = SubResource("BoxShape3D_5j0fq")
+
+[node name="DumpSound" type="AudioStreamPlayer3D" parent="." unique_id=456862259]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_n61qq")
+volume_db = 10.0
+max_distance = 200.0
+
+[node name="ContinousSound" type="AudioStreamPlayer3D" parent="." unique_id=384695629]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_rlj78")
+volume_db = 10.0
+max_distance = 200.0
 
 [connection signal="area_entered" from="SelectableArea" to="." method="_on_body_representation_area_entered"]
 [connection signal="area_exited" from="SelectableArea" to="." method="_on_body_representation_area_exited"]

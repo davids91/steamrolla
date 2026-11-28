@@ -41,7 +41,6 @@ func start_working() -> void:
 func stop_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = false
 	if get_node_or_null("KeyPromptPayload"): $KeyPromptPayload.is_enabled = false
-	#$ActiveSound.stop()
 	$ToolBubbleIndicator.visible = true
 	super()
 
@@ -65,17 +64,18 @@ func _process(delta: float) -> void:
 	$SmokeParticles.emitting = is_working and payload_triggered
 
 	# Handle payload container
-	if is_working and payload_triggered:
+	if is_working and payload_triggered and 0. < asphalt_remaining:
 		if not is_pouring:
 			is_pouring = true
 			$Truck/AnimationPlayer.play("Cube_039|Cube_039Action")
-			#$ActiveSound.play()
+			$DumpSound.play()
+			$ContinousSound.play()
 		asphalt_remaining = max(0., asphalt_remaining - asphalt_usage_per_sec * delta)
 	else:
 		if is_pouring:
 			$Truck/AnimationPlayer.play_backwards("Cube_039|Cube_039Action")
 			is_pouring = false
-		#$ActiveSound.stop()
+		$ContinousSound.stop()
 
 @export var forward_collision_dampening: float = 0.95
 @export var velocity_bump: float = 0.95
