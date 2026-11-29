@@ -68,7 +68,7 @@ transform = Transform3D(-0.033853333, 0.6682737, -0.74314487, -0.037597883, 0.74
 visible = false
 
 [node name="PlayerView" parent="." unique_id=1504134869 node_paths=PackedStringArray("cursor") instance=ExtResource("2_hm68f")]
-transform = Transform3D(-0.50000006, 0.55667037, -0.66341394, 0, 0.76604444, 0.6427876, 0.8660254, 0.32139382, -0.38302228, -72.055, 107.12, 126.244)
+transform = Transform3D(-0.8191522, -0.32898992, 0.46984628, 0, 0.81915206, 0.57357645, -0.57357645, 0.46984634, -0.6710101, 225, 115, 10)
 visible = true
 cursor = NodePath("../PlayerCursor")
 make_current_on_start = true

@@ -55,6 +55,7 @@ shader_parameter/water_shiny = 15.0
 shader_parameter/water_directionality_angle = 0.0
 shader_parameter/water_direction_dominance = 0.0
 shader_parameter/water_edge_calculation_range = 0.008
+shader_parameter/alpha_value = 1.0
 
 [sub_resource type="Image" id="Image_gb5m6"]
 data = {
@@ -92,3 +93,4 @@ shader_parameter/level_edge_transition = 0.001
 shader_parameter/asphalt_shiny = 0.05
 shader_parameter/asphalt_spread = 478.1510227121725
 shader_parameter/asphalt_hot_color = Color(0.4039033, 7.6407565e-07, 2.4065375e-08, 1)
+shader_parameter/alpha_value = 1.0

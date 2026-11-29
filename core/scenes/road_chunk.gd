@@ -96,10 +96,12 @@ func is_within_bounds(pos: Vector3) -> bool:
 		and pos.z <= global_position.z + $Ground.mesh.size.y * scale.z / 2.
 	)
 
+## Provides the normalized UV positions of the given world space coordinates
 func get_tex_position_from(pos: Vector3) -> Vector2:
 	var flat_chunk_size: Vector2 = Vector2($Ground.mesh.size.x * scale.x, $Ground.mesh.size.y * scale.z)
+	var rotated_pos: Vector3 = (pos - global_position).rotated(Vector3.UP, level_data.stub_angle) + global_position
 	return (
-		Vector2(pos.x, pos.z) - Vector2(global_position.x, global_position.z) + flat_chunk_size * 0.5
+		Vector2(rotated_pos.x, rotated_pos.z) - Vector2(global_position.x, global_position.z) + flat_chunk_size * 0.5
 	) / flat_chunk_size
 
 func get_asphalt_quantity_at(global_pos: Vector3) -> float:
@@ -464,7 +466,6 @@ func _on_asphalt_bomb_asphalt_bomb_exploded(blast_pos: Vector3, explode_radius: 
 				(explode_radius + explode_radius * randfn(-bomb_scattered_ratio, bomb_scattered_ratio))
 				/ level_size_estimation
 			)
-			print(tool_radius)
 			asphalt_delta = amount_to_add_asphalt
 			tool_strength = w
 			update_asphalt(),
@@ -483,7 +484,7 @@ func _ready() -> void:
 	if not is_stub: ground_material.set_shader_parameter("level_tool_strength", 0.)
 	if is_stub and not is_minified: ground_material.set_shader_parameter("level_tool_strength", 0.)
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	time_since_last_update += delta
 	if not physics_needs_update: return
 	if time_since_last_update >= physics_update_interval:

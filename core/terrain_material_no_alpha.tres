@@ -47,6 +47,7 @@ shader_parameter/water_shiny = 15.0
 shader_parameter/water_directionality_angle = 0.0
 shader_parameter/water_direction_dominance = 0.0
 shader_parameter/water_edge_calculation_range = 0.008
+shader_parameter/alpha_value = 1.0
 
 [resource]
 resource_local_to_scene = true

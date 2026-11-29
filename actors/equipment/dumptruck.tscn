@@ -96,6 +96,7 @@ collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_28r5m")
 asphalt_height_for_quantity = 0.75
+velocity_bump = 1.5
 tool_enum = 2
 normalized_size = Vector2(0.055, 0.02)
 tool_angle = 2.4

@@ -11,6 +11,9 @@ extends Node3D
 @onready var base_dir: String = LevelStructure.get_base_dir_for_scene(self)
 @onready var deployed_tools: Array[ToolPanel.Tools] = []
 func _ready() -> void:
+	# Configure level rotation
+	$RoadChunk.rotation.y = $RoadChunk.level_data.stub_angle
+
 	# Configure tools to level
 	if $ToolController.tool_nodes.has(ToolPanel.Tools.DUMPTRUCK):
 		$ToolController.tool_nodes[ToolPanel.Tools.DUMPTRUCK].payload_type = %RoadChunk.surface
