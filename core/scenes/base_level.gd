@@ -39,9 +39,15 @@ func _ready() -> void:
 	LevelStructure.level_attribute_list_overwrite(base_dir, level_objectives)
 	%RoadChunk.deviation_threshold = accepted_asphalt_deviation
 
-	# Setup HUD
+	# Setup HUD and user guides
 	$HUD.base_dir = base_dir
 	$HUD.set_objectives(level_objectives, level_objective_photos)
+	if get_node_or_null("%SelectPrompt") and get_node_or_null("ToolController"):
+		var tools: Array[RoadworkTool] = []
+		for t in $ToolController.get_children():
+			if t is RoadworkTool and t.controlled_by != RoadworkTool.ControlMethods.DRAGGED:
+				tools.push_back(t)
+		%SelectPrompt.set_arrows(tools)
 
 	# Handle Screen blocker
 	%ScreenBlocker.modulate = Color.WHITE
@@ -50,8 +56,11 @@ func _ready() -> void:
 ## Provide the positions of the deployed tools
 func get_deployed_tool_positions() -> Dictionary[ToolPanel.Tools, Transform3D]:
 	var positions: Dictionary[ToolPanel.Tools, Transform3D]
-	for c in $ToolController.get_children(): if c is RoadworkTool and deployed_tools.has(c.tool_enum):
-		positions[c.tool_enum] = c.global_transform
+	for c in $ToolController.get_children():
+		if(
+			c is RoadworkTool and deployed_tools.has(c.tool_enum)
+			and c.controlled_by != RoadworkTool.ControlMethods.DRAGGED
+		): positions[c.tool_enum] = c.global_transform
 	return positions
 
 func periodic_objective_check() -> void: pass # For levels to overwrite!

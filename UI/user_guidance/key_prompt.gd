@@ -11,11 +11,11 @@ extends Sprite3D
 var displays_left: int = show_tooltip_count
 func _ready() -> void:
 	# Any action triggers prompt erasure, but only the first action indicatior is stored
-	if LevelStructure.level_attribute_present("key_prompt", actions[0]):
-		var readout = LevelStructure.level_attribute_data_read("key_prompt", actions[0])
+	if LevelStructure.level_attribute_present(get_parent().get_name(), actions[0]):
+		var readout = LevelStructure.level_attribute_data_read(get_parent().get_name(), actions[0])
 		if readout is int: displays_left = int(readout)
 		if displays_left <= 0: queue_free()
-	else: LevelStructure.level_attribute_store("key_prompt", actions[0], displays_left)
+	else: LevelStructure.level_attribute_store(get_parent().get_name(), actions[0], displays_left)
 
 var is_enabled: bool = false
 var already_activated: bool = false
@@ -24,7 +24,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed(action) and not already_activated:
 			already_activated = true
 			displays_left = max(0, displays_left - 1)
-			LevelStructure.level_attribute_store("key_prompt", actions[0], displays_left)
+			LevelStructure.level_attribute_store(get_parent().get_name(), actions[0], displays_left)
 			create_tween().tween_property(self, "modulate", Color.TRANSPARENT, time_to_disappear_sec).finished.connect(
 				func(): queue_free()
 			)

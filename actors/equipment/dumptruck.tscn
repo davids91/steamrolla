@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://jpgyhrn4m3c4" path="res://audio/gravel_dump_2.wav" id="13_lntbb"]
 [ext_resource type="AudioStream" uid="uid://d0j6qpoya3ope" path="res://audio/gravel_dump_3.wav" id="14_m3ic4"]
 [ext_resource type="AudioStream" uid="uid://cchbmjfgwgwj2" path="res://audio/gravel_continous.wav" id="15_fdvqs"]
+[ext_resource type="Script" uid="uid://cdcq8aexq716a" path="res://UI/user_guidance/refill_guide.gd" id="16_lntbb"]
 
 [sub_resource type="Gradient" id="Gradient_f1fbw"]
 
@@ -167,7 +168,7 @@ target_position = Vector3(0, -60, 0)
 debug_shape_custom_color = Color(0.93333334, 0, 1, 1)
 
 [node name="KeyPrompt" type="Sprite3D" parent="." unique_id=1478709250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2696705, 5.243889)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.833288, 5.243889)
 modulate = Color(1, 1, 1, 0.53333336)
 pixel_size = 0.05
 billboard = 1
@@ -186,6 +187,13 @@ billboard = 1
 texture = SubResource("AtlasTexture_3buat")
 script = ExtResource("8_tiei4")
 frame_delta = Vector2(0, 34)
+
+[node name="Label3D" type="Label3D" parent="KeyPromptPayload" unique_id=1653892207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0207181, 0)
+pixel_size = 0.02
+billboard = 1
+modulate = Color(0.9254902, 0.9098039, 0.101960786, 1)
+text = "(while dragging)"
 
 [node name="EmptyIndicator" type="Sprite3D" parent="." unique_id=1048326232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088378906, 4.134057, 2.1731186)
@@ -211,6 +219,16 @@ stream = SubResource("AudioStreamRandomizer_rlj78")
 volume_db = 10.0
 max_distance = 200.0
 
+[node name="RefillPrompt" type="Label3D" parent="." unique_id=1810264318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.061372757, 5.072967, 2.5712686)
+visible = false
+pixel_size = 0.05
+billboard = 1
+modulate = Color(0.9254902, 0.9098039, 0.101960786, 1)
+text = "Park To Refill"
+script = ExtResource("16_lntbb")
+
+[connection signal="tank_empty" from="." to="RefillPrompt" method="start"]
 [connection signal="area_entered" from="SelectableArea" to="." method="_on_body_representation_area_entered"]
 [connection signal="area_exited" from="SelectableArea" to="." method="_on_body_representation_area_exited"]
 

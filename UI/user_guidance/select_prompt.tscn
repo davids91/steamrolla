@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://1x3fm5j3vd0c"]
+
+[ext_resource type="Script" uid="uid://dtxixdbkfpyvs" path="res://UI/user_guidance/select_prompt.gd" id="1_wjvui"]
+[ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="2_lsyh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i7fj"]
+atlas = ExtResource("2_lsyh2")
+region = Rect2(896, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbci0"]
+atlas = ExtResource("2_lsyh2")
+region = Rect2(896, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0uno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i7fj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbci0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_rutvw"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5868373, 0.61608773, 0.7440585)
+colors = PackedColorArray(1, 1, 1, 1, 0.2, 0.1764706, 0.3137255, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8jg5c"]
+gradient = SubResource("Gradient_rutvw")
+width = 256
+height = 128
+fill = 1
+fill_from = Vector2(0.51282054, 0.44017094)
+fill_to = Vector2(0.8247863, 0.83760685)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jg5c"]
+font_size = 45
+font_color = Color(0.2, 0.1764706, 0.3137255, 1)
+
+[node name="SelectPrompt" type="Node2D" unique_id=1658618985 node_paths=PackedStringArray("view")]
+script = ExtResource("1_wjvui")
+view = NodePath("")
+
+[node name="Mouse" type="AnimatedSprite2D" parent="." unique_id=264300994]
+z_index = 5
+position = Vector2(103, 51)
+sprite_frames = SubResource("SpriteFrames_g0uno")
+
+[node name="Panel" type="Sprite2D" parent="." unique_id=314296532]
+position = Vector2(0, 15)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_8jg5c")
+
+[node name="Label" type="Label" parent="." unique_id=1769692774]
+z_index = 5
+offset_left = -99.0
+offset_top = -30.0
+offset_right = 43.0
+offset_bottom = 99.0
+text = "Select!
+"
+label_settings = SubResource("LabelSettings_8jg5c")

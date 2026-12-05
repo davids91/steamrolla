@@ -1,5 +1,7 @@
 extends RoadworkTool
 
+signal tank_empty()
+
 @export var payload_type: RoadChunk.DynamicSurfaces = RoadChunk.DynamicSurfaces.GRAVEL:
 	set(v):
 		payload_type = v
@@ -31,6 +33,8 @@ func prepare_for_runway() -> void:
 	velocity = Vector3.ZERO
 	asphalt_remaining = asphalt_capacity
 	$ToolBubbleIndicator.visible = false
+	if get_node_or_null("RefillPrompt") and $RefillPrompt.visible:
+		$RefillPrompt.fulfilled()
 
 func start_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = true
@@ -74,6 +78,7 @@ func _process(delta: float) -> void:
 	else:
 		if is_pouring:
 			$Truck/AnimationPlayer.play_backwards("Cube_039|Cube_039Action")
+			tank_empty.emit()
 			is_pouring = false
 		$ContinousSound.stop()
 

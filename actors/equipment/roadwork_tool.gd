@@ -13,6 +13,7 @@ enum ControlMethods{
 	PILOTED
 }
 
+signal work_toggled(is_working: bool)
 signal driver_intention_changed(is_moving: bool, forward: bool)
 
 @export var default_color: Color = Color.WHITE
@@ -33,9 +34,11 @@ func set_color(_color: Color) -> void: pass
 func reset_color() -> void: set_color(default_color)
 
 func start_working() -> void:
+	work_toggled.emit(true)
 	is_working = true
 
 func stop_working() -> void:
+	work_toggled.emit(false)
 	is_working = false
 	is_highlighted = false
 	_set_highlight(is_highlighted)

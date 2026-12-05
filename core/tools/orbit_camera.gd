@@ -10,6 +10,7 @@ class_name OrbitCamera3D extends Node3D
 func make_current() -> void: _camera_3d.make_current()
 func get_current() -> bool: return _camera_3d.current
 func get_view_origin() -> Vector3: return camera_anchor.global_position
+func unproject_position(pos: Vector3) -> Vector2: return _camera_3d.unproject_position(pos)
 
 @onready var camera_transform_before_transition: Transform3D
 var transition_tween: Tween:

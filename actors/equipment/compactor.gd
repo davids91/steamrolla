@@ -10,6 +10,8 @@ func set_color(color: Color) -> void:
 @onready var bloke_starting_position: Vector3 = %Bloke.position
 func stop_working() -> void:
 	super()
+	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = false
+
 	# Reset moving part positions positions
 	%Compactor.position = Vector3.ZERO
 	%Compactor/rig/Skeleton3D.set_bone_pose_position(skidplate_bone_id, Vector3.ZERO)
@@ -18,6 +20,7 @@ func stop_working() -> void:
 @export var start_velo: float = 4.45
 func start_working() -> void:
 	super()
+	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = true
 	velocity = Vector3.ZERO
 	create_tween().tween_method( # delayed gradual buildup of momentum
 		func(_w: float):

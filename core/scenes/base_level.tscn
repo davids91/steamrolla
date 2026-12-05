@@ -9,7 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://dnqtesccg76t7" path="res://UI/visual_elements/screen_blocker.tscn" id="5_g0uno"]
 [ext_resource type="PackedScene" uid="uid://b7143f1jor1qd" path="res://core/scenes/road_chunk.scn" id="6_rutvw"]
 [ext_resource type="PackedScene" uid="uid://btpepqma8jc6j" path="res://actors/equipment/tool_controller.tscn" id="7_gsihx"]
+[ext_resource type="PackedScene" uid="uid://1x3fm5j3vd0c" path="res://UI/user_guidance/select_prompt.tscn" id="8_0oa8v"]
 [ext_resource type="PackedScene" uid="uid://c6umqesxiecbq" path="res://actors/equipment/tool_runway.tscn" id="8_8or7f"]
+[ext_resource type="Script" uid="uid://durhixd8frvxq" path="res://UI/user_guidance/exit_prompt.gd" id="9_onofa"]
+[ext_resource type="Shader" uid="uid://cestwc0w0cjw1" path="res://UI/visual_elements/decorated_text.gdshader" id="11_g0uno"]
+[ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="12_dph8v"]
+[ext_resource type="Script" uid="uid://cg84stsjvuo03" path="res://UI/visual_elements/decorated_text.gd" id="12_rutvw"]
+[ext_resource type="Script" uid="uid://ci26e03yiyee6" path="res://UI/user_guidance/position_prompt.gd" id="13_g0uno"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_7rl55"]
 panorama = ExtResource("2_hyr4m")
@@ -33,6 +39,81 @@ adjustment_saturation = 1.05
 _limits = [0.0, 1.25, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 4.295519, 0, 0, Vector2(0.7030201, 1.0452518), 2.8887992, 2.8887992, 0, 0, Vector2(1, 1), -1.4652756, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsihx"]
+atlas = ExtResource("12_dph8v")
+region = Rect2(253.827, 255.325, 133.757, 70.689)
+
+[sub_resource type="Gradient" id="Gradient_8or7f"]
+interpolation_mode = 1
+colors = PackedColorArray(0.9254902, 0.9098039, 0.101960786, 1, 0.088666655, 0.0784, 0.14, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k5p64"]
+gradient = SubResource("Gradient_8or7f")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eub5e"]
+shader = ExtResource("11_g0uno")
+shader_parameter/color_gradient = SubResource("GradientTexture1D_k5p64")
+shader_parameter/stripes_angle = -2.44
+shader_parameter/vibration_angle = 0.785
+shader_parameter/stripes_spread = 45.0
+shader_parameter/stripes_edge = 0.003
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qlnr"]
+font_size = 45
+font_color = Color(0.2, 0.1764706, 0.3137255, 1)
+outline_size = 5
+
+[sub_resource type="Gradient" id="Gradient_rutvw"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5868373, 0.61608773, 0.7440585)
+colors = PackedColorArray(1, 1, 1, 1, 0.2, 0.1764706, 0.3137255, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_onofa"]
+gradient = SubResource("Gradient_rutvw")
+width = 512
+height = 256
+fill = 1
+fill_from = Vector2(0.51282054, 0.44017094)
+fill_to = Vector2(0.8247863, 0.83760685)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rutvw"]
+resource_local_to_scene = true
+atlas = ExtResource("12_dph8v")
+region = Rect2(900.437, 526.495, 171.045, 112.005)
+margin = Rect2(53.395, 14.42, 0, 0)
+
+[sub_resource type="Curve2D" id="Curve2D_onofa"]
+_data = {
+"points": PackedVector2Array(-117.95642, 147.25769, 117.95642, -147.25769, -199, -1, -26.296017, -89.406456, 26.296017, 89.406456, 208, -6, 11.269721, 0.75131476, -11.269721, -0.75131476, 9, 77, 2.2539444, 30.052593, -2.2539444, -30.052593, -89, 39)
+}
+point_count = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i7fj"]
+atlas = ExtResource("12_dph8v")
+region = Rect2(896, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbci0"]
+atlas = ExtResource("12_dph8v")
+region = Rect2(896, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0uno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i7fj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbci0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jg5c"]
+font_size = 45
+font_color = Color(0.2, 0.1764706, 0.3137255, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0iqqk"]
 size = Vector3(100, 64, 100)
@@ -69,6 +150,80 @@ level = NodePath("..")
 [node name="ScreenBlocker" parent="HUD" unique_id=991935671 instance=ExtResource("5_g0uno")]
 unique_name_in_owner = true
 z_index = 500
+
+[node name="SelectPrompt" parent="HUD" unique_id=1658618985 node_paths=PackedStringArray("view") instance=ExtResource("8_0oa8v")]
+unique_name_in_owner = true
+position = Vector2(569, 332)
+view = NodePath("../../PlayerView")
+
+[node name="ExitPrompt" type="Node2D" parent="HUD" unique_id=1744856295]
+visible = false
+script = ExtResource("9_onofa")
+
+[node name="Thing" type="Sprite2D" parent="HUD/ExitPrompt" unique_id=402462043]
+position = Vector2(128, 128.00002)
+rotation = 2.5317783
+scale = Vector2(1.7420001, 2)
+texture = SubResource("AtlasTexture_gsihx")
+
+[node name="Label" type="Label" parent="HUD/ExitPrompt" unique_id=2141918148]
+z_index = 5
+material = SubResource("ShaderMaterial_eub5e")
+offset_left = 16.999998
+offset_top = 57.0
+offset_right = 206.0
+offset_bottom = 186.0
+rotation = -0.63123816
+text = "Exit
+tool!"
+label_settings = SubResource("LabelSettings_0qlnr")
+script = ExtResource("12_rutvw")
+
+[node name="PositionPrompt" type="Node2D" parent="HUD" unique_id=232021146]
+visible = false
+position = Vector2(613, 368)
+script = ExtResource("13_g0uno")
+
+[node name="Panel" type="Sprite2D" parent="HUD/PositionPrompt" unique_id=1276115606]
+position = Vector2(0, 15)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_onofa")
+
+[node name="Cursor" type="Sprite2D" parent="HUD/PositionPrompt" unique_id=344850865]
+unique_name_in_owner = true
+position = Vector2(-199, -1)
+texture = SubResource("AtlasTexture_rutvw")
+
+[node name="Path2D" type="Path2D" parent="HUD/PositionPrompt" unique_id=479578473]
+curve = SubResource("Curve2D_onofa")
+
+[node name="PositionPathPivot" type="PathFollow2D" parent="HUD/PositionPrompt/Path2D" unique_id=1616958271]
+unique_name_in_owner = true
+position = Vector2(-199, -1)
+rotation = -0.8954334
+rotates = false
+
+[node name="Mouse" type="AnimatedSprite2D" parent="HUD/PositionPrompt/Path2D/PositionPathPivot" unique_id=2053851360]
+unique_name_in_owner = true
+z_index = 5
+rotation = 0.8954334
+sprite_frames = SubResource("SpriteFrames_g0uno")
+speed_scale = 0.2
+
+[node name="CursorMover" type="RemoteTransform2D" parent="HUD/PositionPrompt/Path2D/PositionPathPivot" unique_id=1298809469]
+unique_name_in_owner = true
+remote_path = NodePath("../../../Cursor")
+update_rotation = false
+update_scale = false
+
+[node name="Label" type="Label" parent="HUD/PositionPrompt" unique_id=2104906982]
+z_index = 5
+offset_left = -67.0
+offset_top = -56.0
+offset_right = 75.0
+offset_bottom = 73.0
+text = "Position!"
+label_settings = SubResource("LabelSettings_8jg5c")
 
 [node name="RoadChunk" parent="." unique_id=716876623 instance=ExtResource("6_rutvw")]
 unique_name_in_owner = true
@@ -112,7 +267,11 @@ debug_color = Color(0.7, 0, 0.011666489, 0.41960785)
 [connection signal="objective_completed" from="HUD" to="." method="_on_hud_objective_completed"]
 [connection signal="selected" from="HUD" to="ToolController" method="select_tool"]
 [connection signal="tool_switch" from="ToolController" to="HUD" method="_on_tool_controller_tool_switch"]
+[connection signal="tool_switch" from="ToolController" to="HUD/SelectPrompt" method="_on_tool_controller_tool_switch"]
+[connection signal="tool_switch" from="ToolController" to="HUD/ExitPrompt" method="_on_tool_controller_tool_switch"]
 [connection signal="payload_entered" from="ToolController/Runway" to="." method="_on_runway_payload_entered"]
 [connection signal="payload_left" from="ToolController/Runway" to="." method="_on_runway_payload_left"]
 [connection signal="body_entered" from="OutOfBoundsChecker" to="." method="_on_out_of_bounds_checker_body_entered"]
 [connection signal="body_exited" from="OutOfBoundsChecker" to="." method="_on_out_of_bounds_checker_body_exited"]
+
+[editable path="HUD/SelectPrompt"]

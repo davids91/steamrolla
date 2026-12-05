@@ -6,7 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://b6i820kn0nl8g" path="res://models/textures/bloke_skin.png" id="4_7imx7"]
 [ext_resource type="AudioStream" uid="uid://8wf5r8kj4wv8" path="res://audio/compactor.wav" id="5_5lgew"]
 [ext_resource type="PackedScene" uid="uid://l00v8wyjwjmc" path="res://UI/user_guidance/tool_bubble_indicator_billboard.tscn" id="6_f3p5u"]
+[ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="8_1dqyg"]
 [ext_resource type="PackedScene" uid="uid://dhcft22d6p1oo" path="res://models/tamper_compactor.glb" id="8_p2bfq"]
+[ext_resource type="Script" uid="uid://m7cns5r4uxhp" path="res://UI/user_guidance/key_prompt.gd" id="9_ogccd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5lgew"]
 size = Vector3(1.0430298, 3.0577972, 2.5981522)
@@ -237,6 +239,10 @@ _data = {
 random_pitch = 1.0609941
 streams_count = 1
 stream_0/stream = ExtResource("5_5lgew")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_381jj"]
+atlas = ExtResource("8_1dqyg")
+region = Rect2(255, 438, 110, 76)
 
 [node name="Compactor" type="CharacterBody3D" unique_id=1602331192 groups=["RoadworkTool"]]
 collision_layer = 3
@@ -475,7 +481,7 @@ stiffness = 0.1
 metadata/_custom_type_script = "uid://bpfus5xg6xcga"
 
 [node name="ThighL" type="Node3D" parent="SpinnyPart/Bloke/metarig/Skeleton3D" unique_id=1884936789]
-transform = Transform3D(0.9840427, 0.17677727, -0.020277293, 0.15041591, -0.76554495, 0.6255535, 0.09506043, -0.6186202, -0.77991927, 0.08828266, 2.7031457, -0.77165866)
+transform = Transform3D(0.9840427, 0.17677727, -0.020277293, 0.15041591, -0.76554495, 0.6255535, 0.09506043, -0.6186202, -0.77991927, 0.08828266, 2.7031457, -0.7716587)
 top_level = true
 script = ExtResource("2_lekfh")
 bone_name = "thigh.L"
@@ -491,7 +497,7 @@ stiffness = 0.1
 metadata/_custom_type_script = "uid://bpfus5xg6xcga"
 
 [node name="PelvisR" type="Node3D" parent="SpinnyPart/Bloke/metarig/Skeleton3D" unique_id=1225862099]
-transform = Transform3D(-0.1909097, -0.6094371, 0.769506, 0.5795121, 0.5627553, 0.5894674, -0.7922872, 0.558473, 0.24574077, -0.79934657, 2.7153864, -1.8691785)
+transform = Transform3D(-0.1909097, -0.6094371, 0.769506, 0.5795121, 0.5627553, 0.5894674, -0.7922872, 0.558473, 0.24574077, -0.7993466, 2.7153864, -1.8691785)
 top_level = true
 script = ExtResource("2_lekfh")
 bone_name = "pelvis.R"
@@ -565,6 +571,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.827988, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)
 top_level = true
 target_position = Vector3(0, -30, 0)
+
+[node name="KeyPrompt" type="Sprite3D" parent="." unique_id=1601775979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.526642, 0)
+modulate = Color(1, 1, 1, 0.53333336)
+pixel_size = 0.05
+billboard = 1
+texture = SubResource("AtlasTexture_381jj")
+script = ExtResource("9_ogccd")
+actions = Array[String](["move_left", "move_right", "move_forward", "move_backwards"])
+time_to_switch_frame_sec = 0.3
+frame_delta = Vector2(128, 0)
+frame_count = 4
 
 [connection signal="area_entered" from="SelectableArea" to="." method="_on_body_representation_area_entered"]
 [connection signal="area_exited" from="SelectableArea" to="." method="_on_body_representation_area_exited"]

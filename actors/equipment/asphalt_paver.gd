@@ -1,8 +1,12 @@
 extends RoadworkTool
 
+signal tank_empty()
+
 func prepare_for_runway() -> void:
 	asphalt_remaining = asphalt_capacity
 	$ToolBubbleIndicator.visible = false
+	if get_node_or_null("RefillPrompt") and $RefillPrompt.visible:
+		$RefillPrompt.fulfilled()
 
 var opacity: float = 1.
 func set_color(color: Color) -> void:
@@ -17,11 +21,13 @@ func set_color(color: Color) -> void:
 
 func start_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = true
+	if get_node_or_null("DragPrompt"): $DragPrompt.start_drag()
 	$ToolBubbleIndicator.visible = false
 	super()
 
 func stop_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = false
+	if get_node_or_null("DragPrompt"): $DragPrompt.stop_drag()
 	$ActiveSound.stop()
 	$ToolBubbleIndicator.visible = true
 	super()
@@ -44,7 +50,9 @@ func _on_body_representation_body_exited(body: Node3D) -> void:
 func _process(delta: float) -> void:
 	super(delta)
 	$EmptyIndicator.visible = asphalt_remaining <= 0.
-	if 0. >= asphalt_remaining: payload_triggered = false
+	if 0. >= asphalt_remaining:
+		if payload_triggered: tank_empty.emit()
+		payload_triggered = false
 	if is_working and payload_triggered:
 		if asphalt_remaining == asphalt_capacity: $ActiveSound.play()
 		asphalt_remaining = max(0., asphalt_remaining - asphalt_usage_per_sec * delta)

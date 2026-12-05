@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://p017qheqrk6b"]
+
+[ext_resource type="Script" uid="uid://vk1ve1yvocy2" path="res://UI/user_guidance/drag_prompt.gd" id="1_ck7q6"]
+[ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="2_b6786"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ck7q6"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i7fj"]
+atlas = ExtResource("2_b6786")
+region = Rect2(896, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbci0"]
+atlas = ExtResource("2_b6786")
+region = Rect2(896, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0uno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i7fj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbci0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_rutvw"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.5868373, 0.61608773, 0.7440585)
+colors = PackedColorArray(1, 1, 1, 1, 0.2, 0.1764706, 0.3137255, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8jg5c"]
+gradient = SubResource("Gradient_rutvw")
+width = 256
+height = 128
+fill = 1
+fill_from = Vector2(0.51282054, 0.44017094)
+fill_to = Vector2(0.8247863, 0.83760685)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jg5c"]
+font_size = 45
+font_color = Color(0.2, 0.1764706, 0.3137255, 1)
+
+[node name="DragPrompt" type="Sprite3D" unique_id=34248506]
+sorting_offset = -45.0
+pixel_size = 0.05
+billboard = 1
+texture = SubResource("ViewportTexture_ck7q6")
+script = ExtResource("1_ck7q6")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1312192234]
+transparent_bg = true
+size = Vector2i(308, 150)
+render_target_update_mode = 4
+
+[node name="Mouse" type="AnimatedSprite2D" parent="SubViewport" unique_id=1987061794]
+unique_name_in_owner = true
+z_index = 5
+position = Vector2(82, 56)
+sprite_frames = SubResource("SpriteFrames_g0uno")
+speed_scale = 0.1
+
+[node name="Panel" type="Sprite2D" parent="SubViewport" unique_id=1216959221]
+position = Vector2(150, 88)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_8jg5c")
+
+[node name="Label" type="Label" parent="SubViewport" unique_id=1038370738]
+z_index = 5
+offset_left = 115.0
+offset_top = 14.0
+offset_right = 257.0
+offset_bottom = 143.0
+text = "Drag!"
+label_settings = SubResource("LabelSettings_8jg5c")

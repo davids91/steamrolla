@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ca1encciqsvj7"]
+
+[ext_resource type="Script" uid="uid://cg8u5bhjid6m2" path="res://UI/visual_elements/ui_arrow.gd" id="1_dpdn1"]
+[ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="2_lba0f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jg5c"]
+atlas = ExtResource("2_lba0f")
+region = Rect2(128, 892, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md4fy"]
+atlas = ExtResource("2_lba0f")
+region = Rect2(0, 892, 128, 128)
+
+[node name="UIArrow" type="Node2D" unique_id=1744840528]
+z_index = -5
+script = ExtResource("1_dpdn1")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=537747220]
+rotation = 15.471828
+texture = SubResource("AtlasTexture_8jg5c")
+
+[node name="Tail" type="Sprite2D" parent="." unique_id=306917951]
+rotation = 54252.87
+scale = Vector2(-0.5, 1)
+texture = SubResource("AtlasTexture_md4fy")
