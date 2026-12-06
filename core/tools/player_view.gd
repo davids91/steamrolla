@@ -4,7 +4,6 @@ extends OrbitCamera3D
 @export var cursor: Node3D
 @export var make_current_on_start: bool = false
 
-@onready var camera: Camera3D = %Camera3D
 @onready var camera_transform: Transform3D:
 	get(): return camera_anchor.global_transform
 	set(v): camera_anchor.global_transform = v
@@ -32,8 +31,8 @@ func _physics_process(_delta: float) -> void:
 	if not cursor: return
 	var space_state: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var mouse_screen_position: Vector2 = get_viewport().get_mouse_position()
-	var origin_global_pos: Vector3 = camera.project_ray_origin(mouse_screen_position)
-	var ray_direction: Vector3 = camera.project_ray_normal(mouse_screen_position)
+	var origin_global_pos: Vector3 = _camera_3d.project_ray_origin(mouse_screen_position)
+	var ray_direction: Vector3 = _camera_3d.project_ray_normal(mouse_screen_position)
 	var raycast_query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
 		origin_global_pos, origin_global_pos + ray_direction * 500000.
 	)

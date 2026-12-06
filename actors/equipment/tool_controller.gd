@@ -38,8 +38,8 @@ var active_tool: ToolPanel.Tools = ToolPanel.Tools.UNKNOWN
 func select_tool(tool: ToolPanel.Tools) -> void:
 	# Cleanup after previously used tool
 	if tool_nodes.has(active_tool) and tool_nodes[active_tool] and tool != active_tool:
-		if tool_nodes[active_tool].controlled_by != RoadworkTool.ControlMethods.DRAGGED:
-			tool_nodes[active_tool].stop_working()
+		tool_nodes[active_tool].stop_working()
+		view.lock_view(self, false)
 
 		# Rewire driver intention changed
 		if tool_nodes[active_tool].driver_intention_changed.is_connected(piloted_tool_driver_intention_changed):
@@ -144,16 +144,19 @@ func dig_shovel_into(target_position: Vector3) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# Handle dragged control and tool selection
 	if(
-		(
-			event is InputEventMouseButton
-			and event.button_index != MOUSE_BUTTON_MIDDLE
-			and event.button_index != MOUSE_BUTTON_WHEEL_UP
-			and event.button_index != MOUSE_BUTTON_WHEEL_DOWN
+		(not runway or runway.tool_selected_to_deploy == null)
+		and(
+			(
+				event is InputEventMouseButton
+				and event.button_index != MOUSE_BUTTON_MIDDLE
+				and event.button_index != MOUSE_BUTTON_WHEEL_UP
+				and event.button_index != MOUSE_BUTTON_WHEEL_DOWN
+			)
+			or event.is_action_pressed("move_forward")
+			or event.is_action_pressed("move_backwards")
+			or event.is_action_pressed("move_left")
+			or event.is_action_pressed("move_right")
 		)
-		or event.is_action_pressed("move_forward")
-		or event.is_action_pressed("move_backwards")
-		or event.is_action_pressed("move_left")
-		or event.is_action_pressed("move_right")
 	):
 		if event.is_pressed():
 			# Select desired(pointed at) tool and deactivate selection, confirm deployment if ready!
@@ -176,9 +179,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			event.button_index == MOUSE_BUTTON_LEFT
 			and tool_nodes.has(active_tool)
 			and tool_nodes[active_tool].controlled_by == RoadworkTool.ControlMethods.DRAGGED
-		):
-			tool_nodes[active_tool].stop_working()
-			view.cursor.visible = true
+		): select_tool(ToolPanel.Tools.UNKNOWN)
 
 	# Handle releasing the payload
 	if not tool_nodes.has(active_tool): return

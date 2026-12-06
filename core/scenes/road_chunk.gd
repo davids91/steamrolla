@@ -98,11 +98,17 @@ func is_within_bounds(pos: Vector3) -> bool:
 
 ## Provides the normalized UV positions of the given world space coordinates
 func get_tex_position_from(pos: Vector3) -> Vector2:
-	var flat_chunk_size: Vector2 = Vector2($Ground.mesh.size.x * scale.x, $Ground.mesh.size.y * scale.z)
-	var rotated_pos: Vector3 = (pos - global_position).rotated(Vector3.UP, level_data.stub_angle) + global_position
+	var chunk_size: Vector2 = Vector2($Ground.mesh.size.x * scale.x, $Ground.mesh.size.y * scale.z)
+	var r_pos: Vector3 = (
+		(pos - global_position)
+		.rotated(Vector3.UP, 2. * PI - level_data.stub_angle)
+		+ global_position
+	)
 	return (
-		Vector2(rotated_pos.x, rotated_pos.z) - Vector2(global_position.x, global_position.z) + flat_chunk_size * 0.5
-	) / flat_chunk_size
+		Vector2(r_pos.x, r_pos.z)
+		- Vector2(global_position.x, global_position.z)
+		+ chunk_size * 0.5
+	) / chunk_size
 
 func get_asphalt_quantity_at(global_pos: Vector3) -> float:
 	if is_stub: return 0.0
@@ -154,13 +160,20 @@ func pop_config() -> void:
 	used_tool = update_config_stack[-1]["used_tool"]
 	update_config_stack.pop_back()
 
+@onready var scale_modifier: float = 1. / scale.length()
+@onready var paver_overflow_original: float = 0.075
+@onready var dumptruck_overflow_min_original: float = -0.15
+@onready var dumptruck_overflow_max_original: float = 0.075
 func configure_to(tool: RoadworkTool) -> void:
-	var scale_modifier: float = 1. / scale.length()
+	scale_modifier = 1. / scale.length()
 	tool_angle_offset = tool.tool_angle
 	used_tool = tool.tool_enum
 	tool_size = tool.normalized_size * scale_modifier
 	tool_strength = tool.tool_strength
 	tool_radius = tool.tool_radius * scale_modifier
+	%AsphaltUpdater.material.set_shader_parameter("paver_overflow_max", paver_overflow_original * scale_modifier)
+	%AsphaltUpdater.material.set_shader_parameter("dumptruck_overflow_min", dumptruck_overflow_min_original * scale_modifier)
+	%AsphaltUpdater.material.set_shader_parameter("dumptruck_overflow_max", dumptruck_overflow_max_original * scale_modifier)
 
 ## The tool identifier used to udpate the level
 var used_tool: ToolPanel.Tools = ToolPanel.Tools.UNKNOWN:

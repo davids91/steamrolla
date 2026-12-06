@@ -57,12 +57,14 @@ text = "Scenery Museum
 "
 
 [node name="OptionBtn" type="Button" parent="VBoxContainer" unique_id=728420105]
+visible = false
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Options
 "
 
 [node name="CreditsBtn" type="Button" parent="VBoxContainer" unique_id=2046892968]
+visible = false
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Credits

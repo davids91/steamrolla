@@ -19,7 +19,7 @@ func pick_car() -> PackedScene:
 		if randf() < car_chance: return car_templates[i]
 	return car_templates[-1]
 
-func launch_car() -> void:
+func launch_car() -> Node3D:
 	# make a Path3D, and a PathFollow
 	var trajectory_data: TrajectoryData = road_chunk.level_data.trajectories.pick_random()
 	var car_pivot: PathFollow3D = PathFollow3D.new()
@@ -41,3 +41,4 @@ func launch_car() -> void:
 	if "force_strength" in car: car.force_strength = force_strength
 	if "trajectory_speed_modifier" in car: car.trajectory_speed_modifier = trajectory_speed_modifier
 	add_child(car)
+	return car

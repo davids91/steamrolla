@@ -59,14 +59,18 @@ func set_objectives(objectives_to_do: Dictionary[String, String], base_dir: Stri
 	used_base_dir = base_dir
 
 	# Clear all objectives except "asphalt_done"
-	for o in objectives: if o.name != "AsphaltDoneTaskItem": o.queue_free()
 	objective_paths.clear()
 	objective_names.clear()
+	if objectives_to_do.has("asphalt_done"):
+		for o in objectives: if o.name != "AsphaltDoneTaskItem": o.queue_free()
 
-	# Manually set the "ashpalt_done" objective
-	objectives.resize(1)
-	objective_names.push_back("asphalt_done")
-	objective_paths.push_back(LevelStructure.level_attribute_path(base_dir, "asphalt_done"))
+		# Manually set the "ashpalt_done" objective
+		objectives.resize(1)
+		objective_names.push_back("asphalt_done")
+		objective_paths.push_back(LevelStructure.level_attribute_path(base_dir, "asphalt_done"))
+	else:
+		objectives.clear()
+		%AsphaltDoneTaskItem.queue_free()
 
 	# Set the level specific objectives
 	for objective in objectives_to_do.keys():
@@ -112,7 +116,8 @@ func _process(delta: float) -> void:
 			time_left_to_check_sec = objective_check_interval_sec
 
 			# Check for asphalt state objective completion
-			%AsphaltProgress.value = level.accepted_asphalt_deviation / max(road_chunk.get_deviation_from_target(), 0.001)
+			if get_node_or_null("%AsphaltProgress"):
+				%AsphaltProgress.value = level.accepted_asphalt_deviation / max(road_chunk.get_deviation_from_target(), 0.001)
 			if road_chunk.is_state_in_target() and not is_completed("asphalt_done"):
 				LevelStructure.level_attribute_store(used_base_dir, "asphalt_done")
 				set_completed("asphalt_done")

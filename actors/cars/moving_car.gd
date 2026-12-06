@@ -6,7 +6,12 @@ signal finished()
 @export var trajectory_crash_velo_multiplier: float = 3.81
 @export var trajectory_crash_angle_multiplier: float = 5.
 func _ready() -> void:
+	# Only keep smoke particles on desktop
+	if not (OS.has_feature("windows") or OS.has_feature("x11") or OS.has_feature("macos")):
+		$SmokeParticles.queue_free()
+
 	$CarBody.set_surface_override_material(0, $CarBody.get_active_material(0).duplicate())
+	constant_force = global_basis.z * force_strength
 	if trajectory != null and pivot != null:
 		large_velocity_dot_threshold_for_crash /= trajectory_crash_angle_multiplier
 		mid_velocity_dot_threshold_for_crash /= trajectory_crash_angle_multiplier
@@ -34,7 +39,7 @@ func _process(delta: float) -> void:
 	set(v):
 		force_strength = v
 		if not trajectory or not pivot:
-			constant_force = global_basis.z * force_strength
+			constant_force = constant_force.normalized() * force_strength
 @export var crash_min_velocity_threshold: float = 5.
 @export var large_velocity_delta_threshold_for_crash: float = 25.
 @export var large_velocity_dot_threshold_for_crash: float = 15.
@@ -46,7 +51,7 @@ func _process(delta: float) -> void:
 @export var crash_noise: FastNoiseLite
 @onready var crashed: bool = false:
 	set(v):
-		$SmokeParticles.emitting = v
+		if get_node_or_null("SmokeParticles"): $SmokeParticles.emitting = v
 		if not crashed and v:
 			crash_noise.offset = Vector3(randf_range(-500., 500.), randf_range(-500., 500.), randf_range(-500., 500.))
 			var noise_texture: NoiseTexture2D = NoiseTexture2D.new()
@@ -72,8 +77,8 @@ func _crash_detection(delta: float) -> void:
 	if linear_velocity.length() < velocity_standstill_epsilon:
 		standing_still_since += delta
 		if(
-			not pivot or not trajectory
-			or(
+			pivot and trajectory
+			and(
 				trajectory.stop_durations_sec[current_segment] > 0.
 				and trajectory.stop_durations_sec[current_segment] < time_in_segment
 			)
@@ -111,7 +116,6 @@ var trajectory: TrajectoryData
 var pivot: PathFollow3D
 func _trajectory_handling(delta: float) -> void:
 	if not trajectory or not pivot or crashed: return
-
 	var to_pivot: Vector3 = Vector3(
 		pivot.global_position.x - global_position.x,
 		sign(pivot.global_position.y - global_position.y) * $BodyShape.shape.size.y * upwards_force_ratio_for_obstacles,

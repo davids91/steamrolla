@@ -50,9 +50,9 @@ func _physics_process(delta: float) -> void:
 
 	# Handle increasing progress of the pivot based on the trajectory data
 	if(time_spent_in_current_segment >= trajectory.stop_durations_sec[segment_progress]):
-		var progress_to_increase: float = progress_left_for_segment * delta / time_left_for_segment_sec
+		var progress_to_increase: float = progress_left_for_segment * delta / time_left_for_segment_sec * trajectory_speed_modifier
 		progress_left_for_segment -= progress_to_increase
-		pivot.progress_ratio += progress_to_increase
+		pivot.progress_ratio += max(progress_to_increase, 0.0001)
 		if 0. >= time_left_for_segment_sec:
 			segment_progress += 1
 			if segment_progress < trajectory.segment_durations_sec.size():
@@ -61,7 +61,9 @@ func _physics_process(delta: float) -> void:
 			else:
 				finished.emit()
 				queue_free()
-	if 1. <= pivot.progress_ratio:queue_free()
+	if 1. <= pivot.progress_ratio:
+		finished.emit()
+		queue_free.call_deferred()
 
 	# Set transform based on pivot and floor raycast
 	var updated_transform: Transform3D = pivot.global_transform

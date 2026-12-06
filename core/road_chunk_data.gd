@@ -1,6 +1,9 @@
 class_name RoadChunkData
 extends Resource
 
+@export_category("Story")
+@export_multiline("no_wrap") var story: String = ""
+
 @export_category("Terrain")
 @export var terrain_heightmap: Texture
 @export var terrain_normalmap: Texture

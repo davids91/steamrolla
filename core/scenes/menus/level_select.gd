@@ -9,20 +9,6 @@ extends Node3D
 
 var is_scene_changing: bool = false
 
-func level_description(level_title: String) -> String:
-	var _str = "Use your steamroller to flatten the asphalt. Build a beautiful road."
-	match level_title:
-		"Roundabout": _str = "Repair a massive sinkhole that formed in this circular section of road. The drivers are already confused enough."
-		"Parking Lot": _str = "Protect paradise by paving a perfect parking lot. Embrace simplicity and cover the entire level with asphalt, then roll it smooth, like a zen-master embracing nothingness."
-		"Suburbia": _str = "A mega-project that will take years to complete, this entire residential area needs brand new roads. An epic job that will require patience."
-		"Traffic": _str = "Somebody messed up the construction permits and the road closure never happened! Can you repair a giant pothole while oncoming traffic recklessly races though the construction site, or will the destruction be legendary?"
-		"Level 1 Smush": _str = "Somebody messed up the construction permits and the road closure never happened! Can you repair a giant pothole while oncoming traffic recklessly races though the construction site, or will the destruction be legendary?"
-		"Switchback": _str = "Zig-zag all the way up this precarious mountaintop and carve a curvy but climbable road to the top. Hope you aren't afraid of heights!"
-		"Maze": _str = "There is only one true path from the entrance to the exit. Can you pave the correct route in this puzzling path of pavement?"
-		"Intersection": _str = "A water pipe burst right in the middle of a busy four-way intersection. Help repair the pipe and fill in the crater caused by the spraying water before rush hour starts or traffic is going to be a nightmare."
-		"Garden": _str = "Enbrace your dream of becoming a farmer and help plow the field. These muddy rows of freshly harvested corn are now ready to be flattened in time for the next planting season. Who needs a tractor?"
-	return _str
-
 func _position_from_dir_name(dir_name: String, span: float = 1.) -> Vector3:
 	var level_coordinate: Vector2 = LevelStructure.level_position_from_dir_name(dir_name)
 	return Vector3(level_coordinate.x + span / 2., 0., level_coordinate.y + span / 2.) * road_chunk_spacing
@@ -85,7 +71,7 @@ var highlighted_chunk: RoadChunk = null:
 			var decoration: RatingDecoration = v.get_node("RatingDecoration")
 			create_tween().tween_property(decoration, "position:y", highlighted_decoration_pos_y, 0.3)
 			%LevelTitleLabel.text = decoration.level_title
-			%LevelDescription.text = level_description(decoration.level_title)
+			%LevelDescription.text = v.level_data.story
 		if highlighted_chunk and v != highlighted_chunk:
 			create_tween().tween_property(
 				highlighted_chunk.get_node("RatingDecoration"), "position:y",

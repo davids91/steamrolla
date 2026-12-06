@@ -71,7 +71,7 @@ func _on_tool_controller_tool_switch(_from: RoadworkTool, to: RoadworkTool) -> v
 	is_selected_tool_piloted = to and to.controlled_by == RoadworkTool.ControlMethods.PILOTED
 	if is_selected_tool_piloted: %ExitBtn/TextureRect.texture.region = exit_btn_tool_region
 	else: %ExitBtn/TextureRect.texture.region = exit_btn_normal_region
-	if get_node_or_null("PositionPrompt") and to.controlled_by == RoadworkTool.ControlMethods.PILOTED:
+	if get_node_or_null("PositionPrompt") and to != null and to.controlled_by == RoadworkTool.ControlMethods.PILOTED:
 		$PositionPrompt.start()
 		to.work_toggled.connect(
 			func(is_working: bool): if is_working: $PositionPrompt.fulfilled(),

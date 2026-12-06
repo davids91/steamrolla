@@ -9,7 +9,6 @@ signal payload_entered(tool: RoadworkTool)
 @export var player_view: PlayerView
 @export var parking_spots: Dictionary[ToolPanel.Tools, Marker3D]
 @export var parked_tools: Array[RoadworkTool]
-@export var tool_movement_responsiveness: float = 0.9
 
 func ready_to_deploy() -> bool:
 	return tool_selected_to_deploy != null
@@ -154,11 +153,7 @@ func _physics_process(_delta: float) -> void:
 				or tool.global_position.y < y_bound_min or tool.global_position.y >= y_bound_max
 				or tool.global_position.z < z_bound_min or tool.global_position.z >= z_bound_max
 			):
-				tool.global_transform = lerp(
-					tool.global_transform,
-					parking_spots[tool.tool_enum].global_transform,
-					tool_movement_responsiveness
-				)
+				tool.global_transform = parking_spots[tool.tool_enum].global_transform
 				tools_may_be_outside_bounds[tool] += 1
 			else: tools_inside_bounds.push_back(tool)
 			if(
@@ -173,9 +168,7 @@ func _physics_process(_delta: float) -> void:
 	for tool in tools_inside_bounds: tools_may_be_outside_bounds.erase(tool)
 
 	if tool_selected_to_deploy and not tool_selected_to_deploy.is_working:
-		tool_selected_to_deploy.global_transform = lerp(
-			tool_selected_to_deploy.global_transform, global_transform, tool_movement_responsiveness
-		)
+		tool_selected_to_deploy.global_transform = global_transform
 
 func _on_deployment_area_body_entered(body: Node3D) -> void:
 	if body is RoadworkTool and not dragged_tool_exiting and not tool_selected_to_deploy and not parked_tools.has(body):
@@ -192,9 +185,10 @@ func _on_deployment_area_body_exited(body: Node3D) -> void:
 
 var tools_in_proximity: Array[RoadworkTool] = []
 func _on_proximity_detector_body_entered(body: Node3D) -> void:
-	if body is RoadworkTool: tools_in_proximity.push_back(body)
+	if body is RoadworkTool and not tools_in_proximity.has(body):
+		tools_in_proximity.push_back(body)
 
 func _on_proximity_detector_body_exited(body: Node3D) -> void:
-	if body is RoadworkTool:
-		if body == tool_selected_to_deploy: tool_selected_to_deploy = null
+	# Do not erase the tool from proximity if it's the one selected
+	if body is RoadworkTool and body != tool_selected_to_deploy:
 		tools_in_proximity.erase(body)
