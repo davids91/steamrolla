@@ -24,3 +24,4 @@ export/*
 
 .vscode/
 .godotlauncher
+*.blend1
