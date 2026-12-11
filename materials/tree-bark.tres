@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://jt4m8csb88tu"]
+
+[ext_resource type="Texture2D" uid="uid://c6yoi6ydncud4" path="res://textures/tree-bark.jpg" id="1_ygwtn"]
+[ext_resource type="Texture2D" uid="uid://bkqi2qdye6dhd" path="res://textures/tree-bark-normal.jpg" id="2_vhrbk"]
+
+[resource]
+albedo_color = Color(0.4998662, 0.26319343, 2.4065375e-07, 1)
+albedo_texture = ExtResource("1_ygwtn")
+normal_enabled = true
+normal_texture = ExtResource("2_vhrbk")
