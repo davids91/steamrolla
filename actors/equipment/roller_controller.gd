@@ -37,6 +37,11 @@ func _on_asphalt_detector_body_entered(body: Node3D) -> void:
 func _on_asphalt_detector_body_exited(body: Node3D) -> void:
 	if body == connected_chunk: connected_chunk = null
 
+func _ready() -> void:
+	# Only keep smoke particles on desktop
+	if not (OS.has_feature("windows") or OS.has_feature("x11") or OS.has_feature("macos")):
+		$Steam.queue_free()
+
 @export var transparency_while_moving: float = 0.025
 var moving_transparency_modifier: float = 0.
 func _process(delta: float) -> void:
@@ -60,10 +65,22 @@ func _process(delta: float) -> void:
 	skin.get_active_material(0).albedo_color = current_color
 
 @export var forward_collision_dampening: float = 0.95
+@export var squeeze_shake_amplitude: float = 1.
+@export var squeeze_shake_strength: float = 0.05
 @onready var original_speed: float = speed
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("deploy_payload"): speed = original_speed / 2.
 	else: speed = original_speed
+
+	# Shake camera gently when squeezing
+	if is_working and $ForwardShapeCast.is_colliding() and not is_reversing and is_on_asphalt:
+		$OrbitCamera.position = lerp(
+			$OrbitCamera.position,
+			squeeze_shake_amplitude * Vector3(randf_range(-1., 1.), randf_range(-1., 1.), randf_range(-1., 1.)),
+			squeeze_shake_strength
+		)
+	else: $OrbitCamera.position = Vector3.ZERO
+
 
 	super(delta)
 	(func(): # Handle asphalt detection
@@ -88,3 +105,7 @@ func _physics_process(delta: float) -> void:
 	# Slow down roller when there's anything in front
 	if is_working and $ForwardShapeCast.is_colliding() and not is_reversing:
 		velocity = velocity.limit_length(velocity.length() * forward_collision_dampening)
+		if get_node_or_null("Steam"): $Steam.emitting = is_on_asphalt
+		$OrbitCamera.crash_trajectory = $OrbitCamera.crash_trajectory
+	else:
+		if get_node_or_null("Steam"): $Steam.emitting = false

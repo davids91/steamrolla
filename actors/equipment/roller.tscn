@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bb24gus88qx5r" path="res://core/tools/orbit_camera_3d.tscn" id="5_haft6"]
 [ext_resource type="Texture2D" uid="uid://jh0gkjsfeip8" path="res://textures/ui_atlas.png" id="7_gqtbw"]
 [ext_resource type="Script" uid="uid://m7cns5r4uxhp" path="res://UI/user_guidance/key_prompt.gd" id="8_28c14"]
+[ext_resource type="Texture2D" uid="uid://ce7n7n6w38pnc" path="res://textures/water_particle.png" id="9_28c14"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45vf4"]
 resource_name = "Roller.001"
@@ -73,12 +74,73 @@ size = Vector3(3, 0.345, 1.125)
 atlas = ExtResource("7_gqtbw")
 region = Rect2(255, 438, 110, 76)
 
+[sub_resource type="Curve" id="Curve_xljjs"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.09073723, 0.62389386), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.6646843, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g740w"]
+curve = SubResource("Curve_xljjs")
+
+[sub_resource type="Curve" id="Curve_dyu62"]
+_data = [Vector2(0, 0.05454552), 0.0, 0.0, 0, 0, Vector2(0.64839315, 0.2545455), 0.0975295, 0.0975295, 0, 0, Vector2(0.8695652, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_gpm82"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.54545456), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_1m8na"]
+curve_x = SubResource("Curve_dyu62")
+curve_z = SubResource("Curve_gpm82")
+
+[sub_resource type="Curve" id="Curve_ccliw"]
+_data = [Vector2(0, 0.5136364), 0.0, 1.2315961, 0, 0, Vector2(1, 1), -0.054442484, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_j5dhp"]
+curve = SubResource("Curve_ccliw")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e7tdn"]
+emission_shape_scale = Vector3(1.5, 0.5, 0.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -199.99998
+angle_max = 200.00002
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(0, 0, 0)
+direction = Vector3(0, 1, 0)
+spread = 1.0
+initial_velocity_min = 1.0
+initial_velocity_max = 11.0
+directional_velocity_min = -10.000016
+directional_velocity_max = 9.999984
+directional_velocity_curve = SubResource("CurveXYZTexture_1m8na")
+gravity = Vector3(0, 0, 0)
+scale_min = 0.099999994
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_j5dhp")
+alpha_curve = SubResource("CurveTexture_g740w")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m58d8"]
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.81, 0.81, 0.81, 1)
+albedo_texture = ExtResource("9_28c14")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7e6ui"]
+material = SubResource("StandardMaterial3D_m58d8")
+size = Vector2(1, 1)
+orientation = 2
+
 [node name="Roller" type="CharacterBody3D" unique_id=50967490 groups=["RoadworkTool"]]
 collision_layer = 3
 collision_mask = 2
 script = ExtResource("1_vq81g")
 tool_enum = 0
-normalized_size = Vector2(0.058, 0.038)
+normalized_size = Vector2(0.095, 0.065)
 controlled_by = 2
 speed = 3.0
 momentum_dampening = 50.0
@@ -90,13 +152,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.9528966, 0)
 transform = Transform3D(-0.9089847, 0, 0.41682938, 0, 1, 0, -0.41682938, 0, -0.9089847, 3.2651744, 4.8342853, -6.400869)
 
 [node name="roller" parent="." unique_id=1787317324 instance=ExtResource("2_qrjta")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.056812, 0.02303505)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.113955975, 1.056812, 0.02303505)
 
 [node name="Roller" parent="roller" index="0" unique_id=762409311]
 mesh = SubResource("ArrayMesh_haft6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1136952344]
-transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.0076904297, 2.4798095, -2.050059)
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.10265398, 2.4798095, -2.050059)
 shape = SubResource("BoxShape3D_ojn7k")
 
 [node name="SelectableArea" type="Area3D" parent="." unique_id=581004782 groups=["BirdReactable", "BombActivator"]]
@@ -138,6 +200,14 @@ actions = Array[String](["move_left", "move_right", "move_forward", "move_backwa
 time_to_switch_frame_sec = 0.3
 frame_delta = Vector2(128, 0)
 frame_count = 4
+
+[node name="Steam" type="GPUParticles3D" parent="." unique_id=268824049]
+transform = Transform3D(1, 0, 0, 0, 0.4017176, -0.91576356, 0, 0.91576356, 0.4017176, 0, 0.153656, 0)
+emitting = false
+amount = 32
+explosiveness = 0.25
+process_material = SubResource("ParticleProcessMaterial_e7tdn")
+draw_pass_1 = SubResource("PlaneMesh_7e6ui")
 
 [connection signal="area_entered" from="SelectableArea" to="." method="_on_body_representation_area_entered"]
 [connection signal="area_exited" from="SelectableArea" to="." method="_on_body_representation_area_exited"]
