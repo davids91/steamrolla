@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cw8sj3nlo8tjc"
-path="res://.godot/imported/roller.fbx-a512878241cc49bb9eee0c88a180a65f.scn"
+uid="uid://cejue170gyggj"
+path="res://.godot/imported/roller_wheel.fbx-946d3b0ded9d54e81b9d0bf33580d6f7.scn"
 
 [deps]
 
-source_file="res://models/roller.fbx"
-dest_files=["res://.godot/imported/roller.fbx-a512878241cc49bb9eee0c88a180a65f.scn"]
+source_file="res://models/roller_wheel.fbx"
+dest_files=["res://.godot/imported/roller_wheel.fbx-946d3b0ded9d54e81b9d0bf33580d6f7.scn"]
 
 [params]
 

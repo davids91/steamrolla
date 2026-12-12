@@ -1,14 +1,6 @@
 class_name RollerController
 extends RoadworkTool
 
-@export var color_responsiveness: float = 0.075
-var target_color: Color = default_color
-var current_color: Color = default_color
-
-@onready var skin: MeshInstance3D = $roller/Roller
-func set_color(color: Color) -> void:
-	target_color = color
-
 func start_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = true
 	$ToolBubbleIndicator.visible = false
@@ -42,8 +34,7 @@ func _ready() -> void:
 	if not (OS.has_feature("windows") or OS.has_feature("x11") or OS.has_feature("macos")):
 		$Steam.queue_free()
 
-@export var transparency_while_moving: float = 0.025
-var moving_transparency_modifier: float = 0.
+@export var wheel_rotation_multiplier: float = 0.01
 func _process(delta: float) -> void:
 	super(delta)
 
@@ -52,17 +43,9 @@ func _process(delta: float) -> void:
 	$FloorRaycast.global_position.y = global_position.y + 30.
 	$FloorRaycast.global_position.z = global_position.z
 
-	# Handle transparency setting when the pilot camera is active
-	var movement_direction: Vector3 = (basis.z * -movement_intent.y).normalized()
-	var camera_direction: Vector3 = ($OrbitCamera.get_view_origin() - global_position)
-	if (0. > movement_direction.dot(camera_direction) and is_working and $OrbitCamera.get_current()):
-		moving_transparency_modifier = -(1. - transparency_while_moving)
-	else: moving_transparency_modifier = 0.
-	current_color = lerp(
-		current_color, Color(target_color.r, target_color.g, target_color.b, target_color.a + moving_transparency_modifier),
-		color_responsiveness
-	)
-	skin.get_active_material(0).albedo_color = current_color
+	# Handle wheel rotation
+	%WheelLeft.rotation.x += movement_intent.y * velocity.length() * wheel_rotation_multiplier
+	%WheelRight.rotation.x += -movement_intent.y * velocity.length() * wheel_rotation_multiplier
 
 @export var forward_collision_dampening: float = 0.95
 @export var squeeze_shake_amplitude: float = 1.
@@ -80,7 +63,6 @@ func _physics_process(delta: float) -> void:
 			squeeze_shake_strength
 		)
 	else: $OrbitCamera.position = Vector3.ZERO
-
 
 	super(delta)
 	(func(): # Handle asphalt detection
