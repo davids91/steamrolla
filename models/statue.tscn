@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b1jtcdmxvate2"]
+
+[ext_resource type="PackedScene" uid="uid://d0gvy57xcl84j" path="res://models/statue.gltf" id="1_7ontn"]
+[ext_resource type="Texture2D" uid="uid://cf7b21aqjqvld" path="res://models/pipe_0.png" id="2_3ve8q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0eyy"]
+albedo_color = Color(0.9218204, 0.73455495, 0.4916879, 1)
+albedo_texture = ExtResource("2_3ve8q")
+metallic = 1.0
+roughness = 0.55
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f60a"]
+albedo_texture = ExtResource("2_3ve8q")
+roughness = 0.72
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+
+[node name="statue" unique_id=1700886726 instance=ExtResource("1_7ontn")]
+
+[node name="BaseMarine_001" parent="." index="0" unique_id=244279550]
+surface_material_override/0 = SubResource("StandardMaterial3D_x0eyy")
+
+[node name="StatueBase_001" parent="." index="1" unique_id=1525839342]
+surface_material_override/0 = SubResource("StandardMaterial3D_8f60a")
