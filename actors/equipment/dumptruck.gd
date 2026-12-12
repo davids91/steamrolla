@@ -46,17 +46,24 @@ func stop_working() -> void:
 	if get_node_or_null("KeyPrompt"): $KeyPrompt.is_enabled = false
 	if get_node_or_null("KeyPromptPayload"): $KeyPromptPayload.is_enabled = false
 	$ToolBubbleIndicator.visible = true
+	velocity = Vector3.ZERO
 	super()
 
 func handle_movement(delta: float) -> void:
 	super(delta)
 	velocity = velocity.limit_length(speed)
 
-var is_pouring: bool = false
+@export var wheel_rotation_multiplier: float = 0.01
+@onready var is_pouring: bool = false
 @onready var front_raycast_original_position: Vector3 = $FloorRaycastFront.position
 @onready var back_raycast_original_position: Vector3 = $FloorRaycastBack.position
 func _process(delta: float) -> void:
 	super(delta)
+
+	# Handle wheel rotation
+	$Truck/Cylinder_009.rotation.x += movement_intent.y * velocity.length() * wheel_rotation_multiplier
+	$Truck/Cylinder_010.rotation.x += movement_intent.y * velocity.length() * wheel_rotation_multiplier
+	$Truck/Cylinder_011.rotation.x += movement_intent.y * velocity.length() * wheel_rotation_multiplier
 
 	# Handle positioning of Floor raycast
 	$FloorRaycastFront.global_position = global_position + basis.x * front_raycast_original_position.x + Vector3.UP * front_raycast_original_position.y + basis.z * front_raycast_original_position.z
