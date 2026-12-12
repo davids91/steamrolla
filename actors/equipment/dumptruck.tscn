@@ -188,13 +188,6 @@ texture = SubResource("AtlasTexture_3buat")
 script = ExtResource("8_tiei4")
 frame_delta = Vector2(0, 34)
 
-[node name="Label3D" type="Label3D" parent="KeyPromptPayload" unique_id=1653892207]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0207181, 0)
-pixel_size = 0.02
-billboard = 1
-modulate = Color(0.9254902, 0.9098039, 0.101960786, 1)
-text = "(while dragging)"
-
 [node name="EmptyIndicator" type="Sprite3D" parent="." unique_id=1048326232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.088378906, 4.134057, 2.1731186)
 modulate = Color(1, 1, 1, 0.53333336)

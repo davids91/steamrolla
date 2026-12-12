@@ -3,26 +3,28 @@ David:
 - Asphalt, Dirt and Gravel Dynamic Surface system(with shiny asphalt, user save system)
 - Road chunk level structure with LOD(heightmap, attributes, road crack and water systems, water and height properties, start and target states)
 - Model of Runway with parking ramps
+- Level selection screen with hover decoration
 - Runway follow and deployment behavior with parking positions, draggable default position and automatic out of bounds detection for parked tools
 - Base scene for levels and level specific asphalt deviation threshold
 - Level select scene with procedurally animated cursor, transition animations(populated automatically from available levels) and variable tile sizes
 - Level Objective and attribute backend system with automated completion check and sounds
 - User data storage(objective completion, level attributes and tool positions)
+- Tutorial prompts (select, position, drag, keys, exit tool and level objectives)
 - Automatic detection of asphalt reaching target level
 - Ashpalt deviation from target marker system(unfinished areas glow red)
 - Road paint animation system
 - Unfinished parts of asphalt flashing red
 - Busy traffic system
 - Title screen scene(design, but not the animation or artwork)
-- Level selection screen
 - Level complete screen with confetti
 - Level Editor(level data structure, template generation, packing data in compact form)
 - Roadwork tool control system (generic control with mouse drag, keyboard or drawn trajectory)
 - Roadwork tools configurable base with physical body(base for roller, compactor, asphalt paver and dumptruck)
 - Compactor control scheme and responsive model logic
 - Dumptruck control scheme with inclination detection
-- Paver with asphalt storage and release trigger; behavior, sounds and UI key prompt for control
-- Roller with frontal collision detection and UI key prompts for control
+- Paver with asphalt storage and release trigger; behavior, sounds
+- Roller with frontal collision detection and camera shakes when squeezing dirt/asphalt with moving wheels
+- Dumptruck with empty indicator, dumping dirt/gravel sounds, road angle detection and moving wheels
 - Breakable car with horns, crash sounds, procedural crash animation and automated crash detection
 - Unstoppable car controlled with trajectory
 - Dynamic stream of cars( traffic ) advancing in straight lines
@@ -46,6 +48,7 @@ David:
 - Concrete bed of flowers(+ springing to life trigger and animation)
 - Animated Ratrick in a trash container
 - Road paint in intersection level
+- Animated Ratrick jumping out and into dumpster
 - Tool selection UI panel
 - Color palette
 - Sky texture ( cloudy sky )
@@ -78,6 +81,7 @@ McFunkyPants:
 - Open/Closable Dumpster model
 - Crashing car paintjobs
 - Skeleton model
+- Tree branches
 - Crushable Soda cans
 - Picket fence model
 - Suburban bush model
@@ -123,9 +127,10 @@ Milicen:
 - Base of Level complete panel[WIP]
 
 Tarnished Moth:
-- Bugfix for compactor motion calculation error
+- Statue(WIP)
 - Music Handler( With fade in, fade out and overlapping music)
 - Scene manager (for scene transitions)
+- Bugfix for compactor motion calculation error
 - Various bugfixes
 
 Michael Gunn:
