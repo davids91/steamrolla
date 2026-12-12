@@ -11,6 +11,15 @@ extends Node3D
 @onready var base_dir: String = LevelStructure.get_base_dir_for_scene(self)
 @onready var deployed_tools: Array[ToolPanel.Tools] = []
 func _ready() -> void:
+	# Start background music
+	#FIXME: starting music right afte `Music.stop_music()` doesn't work, need to work until fadeout is finished
+	get_tree().create_timer(3.).timeout.connect(func():
+		var bg_music_player: AudioStreamPlayer = Music.get_instance().tracks[Music.Track.BACKGROUND_MUSIC_LOOP]
+		bg_music_player.volume_db = -200.
+		bg_music_player.play()
+		create_tween().tween_property(bg_music_player, "volume_db", -15., 1.)
+	)
+
 	# Configure level rotation
 	$RoadChunk.rotation.y = $RoadChunk.level_data.stub_angle
 
@@ -124,6 +133,11 @@ func _on_hud_exit_scene() -> void: # Exit the scene when there's no active tool
 	var transition = create_tween()
 	transition.tween_property(%ScreenBlocker, "modulate", Color.WHITE, transition_time_sec)
 	transition.tween_callback(SceneManager.return_to_level_select.bind(base_dir))
+	create_tween().tween_property( # Decrease music volume
+		Music.get_instance().tracks[Music.Track.BACKGROUND_MUSIC_LOOP],
+		"volume_db", -200., 1.
+	)
+
 
 func _on_out_of_bounds_checker_body_entered(body: Node3D) -> void:
 	if body is MovingCar:

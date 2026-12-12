@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d1bd1rglht1la" path="res://core/music_manager.gd" id="2_3dy4c"]
 [ext_resource type="AudioStream" uid="uid://bfqbrqjnjxh3" path="res://audio/SteamRolla-Main-Menu-Music-Loop.ogg" id="3_4fnhs"]
 [ext_resource type="Script" uid="uid://naso1d5e7mle" path="res://core/game_difficulty.gd" id="4_4pl23"]
+[ext_resource type="AudioStream" uid="uid://rhbve52xcq4t" path="res://audio/cityscape_music.ogg" id="4_jmf10"]
 
 [sub_resource type="Curve" id="Curve_k5p64"]
 _limits = [0.0, 5.0, 0.0, 1.0]
@@ -21,6 +22,10 @@ script = ExtResource("2_3dy4c")
 
 [node name="SteamRollaMainMenuMusicLoop" type="AudioStreamPlayer" parent="MusicManager" unique_id=73611131]
 stream = ExtResource("3_4fnhs")
+
+[node name="BackgroundMusicLoop" type="AudioStreamPlayer" parent="MusicManager" unique_id=749560282]
+stream = ExtResource("4_jmf10")
+volume_db = -15.0
 
 [node name="LevelContainer" type="Node" parent="." unique_id=815142842]
 unique_name_in_owner = true

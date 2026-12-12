@@ -10,9 +10,14 @@ class_name Music extends Node
 
 enum Track {
 	MAIN_MENU_MUSIC_LOOP,
+	BACKGROUND_MUSIC_LOOP
 }
 
-@onready var steam_rolla_main_menu_music_loop: AudioStreamPlayer = $SteamRollaMainMenuMusicLoop
+@onready var tracks: Dictionary[Track, AudioStreamPlayer] = {
+	Track.MAIN_MENU_MUSIC_LOOP: $SteamRollaMainMenuMusicLoop,
+	Track.BACKGROUND_MUSIC_LOOP: $BackgroundMusicLoop,
+}
+@onready var steam_rolla_main_menu_music_loop: AudioStreamPlayer = $MusicPlayer
 
 static var instance: Music
 static func get_instance() -> Music:
@@ -30,39 +35,30 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if instance == self:
 		instance = null
-		
-
 
 
 static var tweens: Dictionary[AudioStreamPlayer, Tween]
 static func start_music(track: Track, fade_in_duration: float = 2.0) -> void:
 	var player: AudioStreamPlayer
-	match track:
-		Track.MAIN_MENU_MUSIC_LOOP:
-			player = get_instance().steam_rolla_main_menu_music_loop
-		_:
-			push_error("Invalid track provided to Music.start_music().")
-			return
-	
+	if not get_instance().tracks.has(track):
+		push_error("Invalid track provided to Music.start_music().")
+		return
+	else: player = get_instance().tracks[track]
+
 	var was_fading: bool = false
 	if player.playing:
 		if check_tweens_for(player):
 			was_fading = true
 			tweens[player].kill()
-		else:
-			#push_warning("Music is already playing, ignoring...")
-			return
-	
+		else: return
 	if fade_in_duration > 0.05:
 		if not was_fading:
 			player.volume_linear = 0.0
-		var fade := player.create_tween();  fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) ## not affected by pause
-		fade.tween_property(player, ^"volume_linear", get_set_volume(player), fade_in_duration)
-		fade.parallel()
-		if not player.playing:
-			fade.tween_callback(player.play)
+		var fade: Tween = player.create_tween()
+		fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) ## not affected by pause
+		fade.tween_property(player, "volume_linear", get_set_volume(player), fade_in_duration)
 		tweens[player] = fade
-		
+		if not player.playing: player.play()
 	else:
 		player.volume_linear = get_set_volume(player)
 		player.play()
@@ -72,16 +68,13 @@ static func stop_music(fade_out_duration: float = 5.0) -> void:
 	if fade_out_duration < 0.05:
 		for player: AudioStreamPlayer in get_players():
 			player.stop()
-	
 	else:
 		for player: AudioStreamPlayer in get_players():
 			if check_tweens_for(player):
 				tweens[player].kill()
-			
 			var fade := player.create_tween();  fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS) ## not affected by pause
 			fade.tween_property(player, ^"volume_linear", 0.0, fade_out_duration)
 			fade.tween_callback(player.stop)
-			
 			tweens[player] = fade
 
 
@@ -96,11 +89,8 @@ const VOL_META: StringName = "setvol"
 static func get_set_volume(player: AudioStreamPlayer) -> float:
 	return player.get_meta(VOL_META, 1.0)
 
-
 static func check_tweens_for(player: AudioStreamPlayer) -> bool:
 	if player in tweens.keys():
-		if tweens[player].is_running():
-			return true
-		else:
-			tweens.erase(player)
+		if tweens[player].is_running(): return true
+		else: tweens.erase(player)
 	return false

@@ -77,9 +77,8 @@ void fragment() {
 			asphalt_delta_output = asphalt_delta * tool_strength * (1. - smoothstep(0., tool_radius, distance_from_center));
 		}else if(used_tool == TOOL_DUMPTRUCK){
 			asphalt_delta_output = (
-				tool_strength * (1. - smoothstep(
-					dumptruck_overflow_min, dumptruck_overflow_max, sdSegment(UV, roller_tl, roller_tr)
-				))
+				tool_strength * sign(asphalt_delta)
+				* (1. - smoothstep(dumptruck_overflow_min, dumptruck_overflow_max, sdSegment(UV, roller_tl, roller_tr)))
 			);
 		}else if (used_tool == TOOL_PAVER){
 			float paver_range = 1. - smoothstep(
