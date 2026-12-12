@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dk5kgpcfff4qu"]
 
-[ext_resource type="Script" uid="uid://g0y2dgq3xuej" path="res://actors/birds/bird_pigeon.gd" id="1_y0po0"]
-[ext_resource type="Resource" uid="uid://dlx0hu6ikosc7" path="res://actors/birds/bird_pigeon.tres" id="2_cqiu5"]
+[ext_resource type="Script" uid="uid://g0y2dgq3xuej" path="res://actors/critters/bird_pigeon.gd" id="1_y0po0"]
+[ext_resource type="Resource" uid="uid://dlx0hu6ikosc7" path="res://actors/critters/bird_pigeon.tres" id="2_cqiu5"]
 [ext_resource type="PackedScene" uid="uid://cv0hl80ml2ehu" path="res://models/pigeon.fbx" id="3_bdpgk"]
 [ext_resource type="AudioStream" uid="uid://dsbqcpajoh25f" path="res://audio/pigeon2.wav" id="4_sxgtr"]
 [ext_resource type="AudioStream" uid="uid://gk0onoittsyc" path="res://audio/pigeon.wav" id="5_5sfsm"]

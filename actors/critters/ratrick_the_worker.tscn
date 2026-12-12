@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c0x7jfcjp31lf"]
 
+[ext_resource type="Script" uid="uid://cbp40xb1i3r58" path="res://actors/critters/ratrick_the_worker.gd" id="1_73gxh"]
 [ext_resource type="PackedScene" uid="uid://u5ruewqfut2v" path="res://models/dumpster-top.fbx" id="1_rubmc"]
 [ext_resource type="PackedScene" uid="uid://qpfhvfe8qypk" path="res://models/dumpster-bottom.fbx" id="2_nw4p2"]
 [ext_resource type="Texture2D" uid="uid://qnycg3bu0edl" path="res://models/ratrick_0.png" id="3_8kbu5"]
@@ -194,7 +195,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mpxow")
 
-[node name="RatrickTheWorker" type="Node3D" unique_id=2064873971]
+[sub_resource type="SphereShape3D" id="SphereShape3D_jj88i"]
+radius = 7.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8jg5c"]
+size = Vector3(2.9995346, 2.2038612, 1.9940186)
+
+[node name="RatrickTheWorker" type="StaticBody3D" unique_id=295883259]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_73gxh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=891597789]
 libraries/ = SubResource("AnimationLibrary_odmfo")
@@ -206,6 +216,20 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.53932136, 0.39768708)
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="ratrick" type="MeshInstance3D" parent="." unique_id=727229284]
-transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0.984074, 0.7544981, -0.9280834)
+transform = Transform3D(-4.371139e-07, 10, 4.371139e-07, 0, -4.371139e-07, 10, 10, 4.371139e-07, 1.9106854e-14, 0.984074, 0.7544981, -0.9280834)
 mesh = SubResource("ArrayMesh_odmfo")
 surface_material_override/0 = ExtResource("4_73gxh")
+
+[node name="ProximityDetector" type="Area3D" parent="." unique_id=1174303298]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityDetector" unique_id=1367126430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.544342, 0, -1.0921631)
+shape = SubResource("SphereShape3D_jj88i")
+debug_color = Color(0.37805167, 0.4749431, 1, 0.41960785)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=637346257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4995308, 1.1015491, -1.0029907)
+shape = SubResource("BoxShape3D_8jg5c")
+
+[connection signal="body_entered" from="ProximityDetector" to="." method="_on_proximity_detector_body_entered"]
+[connection signal="body_exited" from="ProximityDetector" to="." method="_on_proximity_detector_body_exited"]
