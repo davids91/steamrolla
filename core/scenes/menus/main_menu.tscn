@@ -23,18 +23,21 @@ theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 script = ExtResource("1_18fr0")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=732146164]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=48510087]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=732146164]
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1995105413]
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer" unique_id=1995105413]
 layout_mode = 2
 
-[node name="Logo" type="Sprite2D" parent="VBoxContainer/CenterContainer" unique_id=746580746]
+[node name="Logo" type="Sprite2D" parent="HBoxContainer/VBoxContainer/CenterContainer" unique_id=746580746]
 position = Vector2(84, 64)
 texture = ExtResource("2_mcfdt")
 
-[node name="Title" type="Label" parent="VBoxContainer/CenterContainer" unique_id=1738470004]
+[node name="Title" type="Label" parent="HBoxContainer/VBoxContainer/CenterContainer" unique_id=1738470004]
 custom_minimum_size = Vector2(420, 128)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -45,35 +48,66 @@ text = "SteamRolla"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="LevelSelectionBtn" type="Button" parent="VBoxContainer" unique_id=1723653170]
+[node name="LevelSelectionBtn" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1723653170]
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Level Selection"
 
-[node name="SceneryMuseumBtn" type="Button" parent="VBoxContainer" unique_id=1574372232]
+[node name="SceneryMuseumBtn" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1574372232]
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Scenery Museum
 "
 
-[node name="OptionBtn" type="Button" parent="VBoxContainer" unique_id=728420105]
+[node name="HowToPlayBtn" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1774507965]
+layout_mode = 2
+theme = ExtResource("4_r2fpa")
+text = "How To Play"
+
+[node name="OptionBtn" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=728420105]
 visible = false
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Options
 "
 
-[node name="CreditsBtn" type="Button" parent="VBoxContainer" unique_id=2046892968]
+[node name="CreditsBtn" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=2046892968]
 visible = false
 layout_mode = 2
 theme = ExtResource("4_r2fpa")
 text = "Credits
 "
 
+[node name="HowToPlayPanel" type="Panel" parent="HBoxContainer" unique_id=383752385]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 245)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HowToPlayPanel" unique_id=397360498]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/HowToPlayPanel/MarginContainer" unique_id=2066726282]
+layout_mode = 2
+text = "Fix the road impurities by adding dirt/asphalt, and then even it out with the Compactor and/or squeeze it with the Roller! 
+
+The button next to the objectives shows the road defects with orange, brighter orange if there's too much asphalt, darker orange for not enough.
+
+There might be other objectives to complete by interacting with the levels, feel free to explore and experiment!"
+
 [node name="ButtonSound" type="AudioStreamPlayer" parent="." unique_id=307188556]
 stream = SubResource("AudioStreamRandomizer_8jg5c")
 
-[connection signal="pressed" from="VBoxContainer/LevelSelectionBtn" to="." method="_on_level_selection_btn_pressed"]
-[connection signal="pressed" from="VBoxContainer/SceneryMuseumBtn" to="." method="_on_scenery_museum_btn_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionBtn" to="." method="_on_option_btn_pressed"]
-[connection signal="pressed" from="VBoxContainer/CreditsBtn" to="." method="_on_credits_btn_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/LevelSelectionBtn" to="." method="_on_level_selection_btn_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/SceneryMuseumBtn" to="." method="_on_scenery_museum_btn_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/HowToPlayBtn" to="." method="_on_how_to_play_btn_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/OptionBtn" to="." method="_on_option_btn_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/CreditsBtn" to="." method="_on_credits_btn_pressed"]

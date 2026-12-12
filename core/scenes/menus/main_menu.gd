@@ -16,3 +16,6 @@ func _on_option_btn_pressed() -> void:
 
 func _on_credits_btn_pressed() -> void:
 	$ButtonSound.play()
+
+func _on_how_to_play_btn_pressed() -> void:
+	%HowToPlayPanel.visible = not %HowToPlayPanel.visible
