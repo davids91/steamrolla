@@ -8,21 +8,34 @@
 [ext_resource type="AudioStream" uid="uid://dif8avwftb7wi" path="res://audio/success.wav" id="7_ej2ga"]
 [ext_resource type="PackedScene" uid="uid://pjyrkj4s2bls" path="res://UI/visual_elements/rating.tscn" id="7_i0xoi"]
 [ext_resource type="PackedScene" uid="uid://gkla30eu20j8" path="res://UI/panels/level_complete_panel.tscn" id="7_k5p64"]
+[ext_resource type="Script" uid="uid://cmg4blokraxb0" path="res://UI/user_guidance/objectives_prompt.gd" id="9_7i7fj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k5p64"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x132q"]
 atlas = ExtResource("5_ygh00")
 region = Rect2(897.618, -2.324, 128, 128)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ie7id"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ie7id"]
-atlas = SubResource("CompressedTexture2D_ie7id")
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnyoo"]
+atlas = ExtResource("5_ygh00")
 region = Rect2(897.618, 125.676, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ygh00"]
 atlas = ExtResource("5_ygh00")
 region = Rect2(768.488, 122.233, 129.995, 138.655)
 margin = Rect2(25, 12.32, 54.195, 27.46)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rbci0"]
+font_size = 45
+font_color = Color(0.9254902, 0.9098039, 0.101960786, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am7sw"]
+atlas = ExtResource("5_ygh00")
+region = Rect2(253.827, 255.325, 133.757, 70.689)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixkb2"]
+atlas = ExtResource("5_ygh00")
+region = Rect2(22.998764, 768.1553, 225.22508, 120.797424)
 
 [node name="HUD" type="CanvasLayer" unique_id=920709406]
 script = ExtResource("1_ygh00")
@@ -43,8 +56,8 @@ theme_override_constants/margin_bottom = 25
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
-texture_normal = SubResource("AtlasTexture_k5p64")
-texture_pressed = SubResource("AtlasTexture_ie7id")
+texture_normal = SubResource("AtlasTexture_x132q")
+texture_pressed = SubResource("AtlasTexture_wnyoo")
 
 [node name="TextureRect" type="TextureRect" parent="MarginContainer/ExitBtn" unique_id=176742937]
 layout_mode = 0
@@ -71,8 +84,32 @@ modulate = Color(1, 1, 1, 0)
 [node name="Rating" parent="." unique_id=1421171300 instance=ExtResource("7_i0xoi")]
 mouse_filter = 2
 
+[node name="ObjectivePrompt" type="Label" parent="." unique_id=558818157]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -382.0
+offset_top = 37.0
+offset_right = -141.0
+offset_bottom = 100.0
+grow_horizontal = 0
+text = "Stuff to do!"
+label_settings = SubResource("LabelSettings_rbci0")
+script = ExtResource("9_7i7fj")
+
+[node name="ExclamationLines" type="Sprite2D" parent="ObjectivePrompt" unique_id=1520480604]
+position = Vector2(333, 108)
+rotation = -1.5617863
+scale = Vector2(1.9549999, 1.9549999)
+texture = SubResource("AtlasTexture_am7sw")
+
+[node name="Arrow" type="Sprite2D" parent="ObjectivePrompt" unique_id=1202750825]
+position = Vector2(147, 116)
+texture = SubResource("AtlasTexture_ixkb2")
+
 [connection signal="objective_completed" from="ObjectivePanel" to="." method="_on_objective_panel_objective_completed"]
 [connection signal="panel_hidden" from="ObjectivePanel" to="Rating" method="hide_rating"]
 [connection signal="panel_shown" from="ObjectivePanel" to="Rating" method="show_rating"]
+[connection signal="panel_shown" from="ObjectivePanel" to="ObjectivePrompt" method="_on_objective_panel_panel_shown"]
 [connection signal="pressed" from="MarginContainer/ExitBtn" to="." method="_on_exit_btn_pressed"]
 [connection signal="exit_scene" from="LevelCompletePanel" to="." method="_on_exit_btn_pressed"]
