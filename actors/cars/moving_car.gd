@@ -66,25 +66,13 @@ func _process(delta: float) -> void:
 		crashed = v
 
 @onready var previous_velocity: Vector3 = linear_velocity
-@onready var standing_still_since: float = 0.
-func _crash_detection(delta: float) -> void:
+func _crash_detection(_delta: float) -> void:
 	# Crash based on flipping over
 	if basis.y.y < -0.3: crashed = true
 
-	# Crash based on standing still
+	# Crash based on sudden velocity change
 	var velocity_delta: float = (previous_velocity - linear_velocity).length()
 	var velocity_dot_abs: float = abs(previous_velocity.dot(linear_velocity))
-	if linear_velocity.length() < velocity_standstill_epsilon:
-		standing_still_since += delta
-		if(
-			pivot and trajectory
-			and(
-				trajectory.stop_durations_sec[current_segment] > 0.
-				and trajectory.stop_durations_sec[current_segment] < time_in_segment
-			)
-		): crashed = true
-
-	# Crash based on sudden velocity change
 	if(
 		not crashed # Not crashed already
 		and linear_velocity.length() > crash_min_velocity_threshold

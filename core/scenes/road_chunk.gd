@@ -4,8 +4,6 @@ extends Node3D
 
 signal user_data_saved()
 
-var physics_needs_update: bool = false
-var time_since_last_update: float = 0.0
 var asphalt_state: Texture
 var asphalt_physics_state: Texture ## r: level height(terrain + asphalt), g: asphalt temperature, b: water waves
 
@@ -19,7 +17,6 @@ var asphalt_physics_state: Texture ## r: level height(terrain + asphalt), g: asp
 @export_tool_button("Load data from HDD", "Reload") var load_data_hdd: Callable = func(): initialize(used_base_dir)
 
 @export_category("Physics")
-@export_range(0.01, 1.0, 0.01) var physics_update_interval: float = 0.2
 @export var height_unit: float = 0.5
 
 enum DynamicSurfaces{ ASPHALT = 0, GRAVEL = 1, DIRT = 2 }
@@ -59,12 +56,12 @@ var asphalt_normals: Texture = load("res://textures/asphalt_tile_seamless_normal
 
 #region Asphalt setters
 func set_asphalt_to_empty() -> void:
-	var asphalt_state_image : Image = Image.create_empty(map_resolution.x, map_resolution.y, false, Image.FORMAT_RF)
+	asphalt_state_image = Image.create_empty(map_resolution.x, map_resolution.y, false, Image.FORMAT_RF)
 	asphalt_state = ImageTexture.create_from_image(asphalt_state_image)
 	update_materials()
 
 func randomize_asphalt(noise: Noise, level: float = 0.2, distribution: float = 0.1) -> void:
-	var asphalt_state_image: Image = Image.create_empty(map_resolution.x, map_resolution.y, false, Image.FORMAT_RF)
+	asphalt_state_image = Image.create_empty(map_resolution.x, map_resolution.y, false, Image.FORMAT_RF)
 	for x in map_resolution.x: for y in map_resolution.y:
 		var value: int = int(
 			clamp(level + (noise.get_noise_2d(x, y) - 0.5) * 2.0 * distribution, 0., 1.)
@@ -114,13 +111,7 @@ func get_asphalt_quantity_at(global_pos: Vector3) -> float:
 	if is_stub: return 0.0
 	var normalized_pos: Vector2 = get_tex_position_from(global_pos)
 	if normalized_pos.x >= 1. or normalized_pos.y >= 1.: return 0.0
-	%AsphaltStateGetter.material.set_shader_parameter("getter_position", normalized_pos)
-
-	await RenderingServer.frame_post_draw
-	var getter_texture: Texture = %AsphaltStateGetterViewport.get_texture()
-	var asphalt_pixel: float = getter_texture.get_image().get_pixel(0, 0).get_luminance()
-	asphalt_pixel = clamp(asphalt_pixel, 0., 1.) # Checking for out of bounds
-	return asphalt_pixel
+	return asphalt_state_image.get_pixelv(Vector2i(normalized_pos * Vector2(asphalt_state_image.get_size()))).get_luminance()
 
 @export var deviation_threshold: float = 0.005
 ## Returns with true if the current asphalt state is close enough to the target state
@@ -259,29 +250,8 @@ func initiate_scan(run_when_finished: Callable = func(): pass) -> void:
 	)
 
 #region Update functions
-@export var asphalt_editable: bool = true
-func update_asphalt() -> void:
-	if not asphalt_editable or scan_in_progress(): return
-	%AsphaltTransformer.material.set_shader_parameter("asphalt_delta", %AsphaltUpdaterViewport.get_texture())
-	%AsphaltPhysics.material.set_shader_parameter("asphalt_delta", %AsphaltUpdaterViewport.get_texture())
-	asphalt_state = ImageTexture.create_from_image(%AsphaltTransformerViewport.get_texture().get_image())
-	(func():
-		await RenderingServer.frame_post_draw
-		asphalt_state = ImageTexture.create_from_image(%AsphaltTransformerViewport.get_texture().get_image())
-		asphalt_physics_state = ImageTexture.create_from_image(%AsphaltPhysicsViewport.get_texture().get_image())
-		physics_needs_update = true
-		update_materials()
-	).call_deferred()
-
-func update_physics() -> void:
-	(func():
-		await RenderingServer.frame_post_draw
-		var physics_material: Image = %MiniAsphaltPhysicsViewport.get_texture().get_image()
-		physics_material.decompress()
-		physics_material.convert(Image.FORMAT_RF)
-		$GroundPhysicsFake/Shape.shape.update_map_data_from_image(physics_material, 0., height_unit * 2.)
-	).call_deferred()
-
+func update_asphalt() -> void: asphalt_needs_update = true
+func update_physics() -> void: physics_needs_update = true
 func update_materials() -> void:
 	asphalt_shyniness = DynamicSurfaceShyniness[surface]
 	height_unit = level_data.height_unit
@@ -497,10 +467,33 @@ func _ready() -> void:
 	if not is_stub: ground_material.set_shader_parameter("level_tool_strength", 0.)
 	if is_stub and not is_minified: ground_material.set_shader_parameter("level_tool_strength", 0.)
 
+@export_range(0.01, 1.0, 0.01) var physics_update_interval_sec: float = 0.05
+@export var asphalt_editable: bool = true
+@onready var asphalt_state_image: Image = %AsphaltTransformerViewport.get_texture().get_image()
+@onready var asphalt_needs_update: bool = false
+@onready var physics_needs_update: bool = false
+@onready var time_since_last_update_sec: float = 0.0
 func _physics_process(delta: float) -> void:
-	time_since_last_update += delta
-	if not physics_needs_update: return
-	if time_since_last_update >= physics_update_interval:
-		update_physics()
-		physics_needs_update = false
-		time_since_last_update = 0.0
+	time_since_last_update_sec += delta
+	if not physics_needs_update and not asphalt_needs_update: return
+	if time_since_last_update_sec >= physics_update_interval_sec:
+		if asphalt_needs_update and asphalt_editable:
+			%AsphaltTransformer.material.set_shader_parameter("asphalt_delta", %AsphaltUpdaterViewport.get_texture())
+			%AsphaltPhysics.material.set_shader_parameter("asphalt_delta", %AsphaltUpdaterViewport.get_texture())
+			(func():
+				await RenderingServer.frame_post_draw
+				asphalt_state_image = %AsphaltTransformerViewport.get_texture().get_image()
+				asphalt_state = ImageTexture.create_from_image(asphalt_state_image)
+				asphalt_physics_state = ImageTexture.create_from_image(%AsphaltPhysicsViewport.get_texture().get_image())
+				physics_needs_update = true
+				update_materials()
+			).call_deferred()
+		if physics_needs_update:
+			(func():
+				await RenderingServer.frame_post_draw
+				var physics_material: Image = %MiniAsphaltPhysicsViewport.get_texture().get_image()
+				physics_material.decompress()
+				physics_material.convert(Image.FORMAT_RF)
+				$GroundPhysicsFake/Shape.shape.update_map_data_from_image(physics_material, 0., height_unit * 2.)
+			).call_deferred()
+		time_since_last_update_sec = 0.0
