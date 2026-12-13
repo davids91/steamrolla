@@ -6,6 +6,18 @@
 [ext_resource type="Theme" uid="uid://d1tgwdb3grjhr" path="res://core/scenes/menus/menu_button_style.tres" id="4_r2fpa"]
 [ext_resource type="AudioStream" uid="uid://dvs77bs0xyv2i" path="res://audio/button_press.wav" id="5_bxaic"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bxaic"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.84313726)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8jg5c"]
 streams_count = 1
 stream_0/stream = ExtResource("5_bxaic")
@@ -80,8 +92,10 @@ text = "Credits
 
 [node name="HowToPlayPanel" type="Panel" parent="HBoxContainer" unique_id=383752385]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(500, 245)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bxaic")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HowToPlayPanel" unique_id=397360498]
 layout_mode = 1

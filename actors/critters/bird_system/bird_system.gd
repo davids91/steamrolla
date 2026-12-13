@@ -20,9 +20,9 @@ func unregister(bird: ABird) -> void:
 
 var _time_passed: float = 1.0
 
-func spawn_new_birds() -> void:
+func spawn_new_birds(count: int = max_birds) -> void:
 	if bird_type.size() == 0: push_error("Forgot to assign bird types and their scenes"); return
-	for i in range(max_birds):
+	for i in range(count):
 		var scenes:Array[PackedScene] = bird_type.values()
 		var birdi: int = randi_range(0, scenes.size()-1)
 		var scene_to_spawn:PackedScene = scenes[birdi]
@@ -56,7 +56,8 @@ func _ready() -> void:
 	max_birds = len(birds)
 
 func _physics_process(delta: float) -> void:
-	if len(birds) == 0: return
+	if birds.size() < max_birds:
+		spawn_new_birds(max_birds - birds.size())
 	_time_passed += delta
 	var time_per_tick: float = 1.0 / TICK_RATE
 	while _time_passed >= time_per_tick:

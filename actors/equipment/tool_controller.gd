@@ -141,6 +141,7 @@ func dig_shovel_into(target_position: Vector3) -> void:
 		shovel_icon_duration_sec
 	)
 
+@export var max_distance_to_still_select_tool: float = 10.
 func _unhandled_input(event: InputEvent) -> void:
 	# Handle dragged control and tool selection
 	if(
@@ -157,7 +158,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	):
 		if event.is_pressed():
 			# Select desired(pointed at) tool and deactivate selection, confirm deployment if ready!
-			if UsageIndicator.displayed and UsageIndicator.displayed.get_parent() is RoadworkTool:
+			if(
+				UsageIndicator.displayed and UsageIndicator.displayed.get_parent() is RoadworkTool
+				and (UsageIndicator.displayed.global_position - view.cursor.global_position).length() < max_distance_to_still_select_tool
+			):
 				select_tool(UsageIndicator.displayed.get_parent().tool_enum)
 				UsageIndicator.displayed = null
 			elif runway and runway.ready_to_deploy(): select_tool(active_tool)
@@ -213,12 +217,13 @@ func _physics_process(delta: float) -> void:
 	if update_tools and tool_nodes.has(active_tool):
 		if tool_nodes[active_tool].is_working:
 			if view: view.cursor.visible = false
-			if (tool_nodes[active_tool].payload_triggered or not tool_nodes[active_tool].has_payload):
+			if tool_nodes[active_tool].payload_triggered or not tool_nodes[active_tool].has_payload:
 				road_chunk.asphalt_delta = asphalt_delta * delta
-				road_chunk.update_asphalt()
+			else: road_chunk.asphalt_delta = 0.
 			road_chunk.set_update_brush_center(tool_nodes[active_tool].global_position)
 			road_chunk.tool_angle = atan2(tool_nodes[active_tool].basis.z.z, tool_nodes[active_tool].basis.z.x)
 			tool_nodes[active_tool].work_at_cursor(view.cursor.global_position)
+			road_chunk.update_asphalt()
 		else:
 			asphalt_delta *= (1. - tool_nodes[active_tool].tool_responsiveness)
 			if abs(asphalt_delta) < VALUE_EPSILON: asphalt_delta = 0.

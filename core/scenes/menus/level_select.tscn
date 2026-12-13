@@ -24,10 +24,8 @@ ambient_light_color = Color(0, 0.5882353, 0.5647059, 1)
 atlas = ExtResource("5_rltma")
 region = Rect2(897.618, -2.324, 128, 128)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ie7id"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_668k5"]
-atlas = SubResource("CompressedTexture2D_ie7id")
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnyoo"]
+atlas = ExtResource("5_rltma")
 region = Rect2(897.618, 125.676, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ygh00"]
@@ -36,7 +34,7 @@ region = Rect2(768.488, 122.233, 129.995, 138.655)
 margin = Rect2(25, 12.32, 54.195, 27.46)
 
 [sub_resource type="LabelSettings" id="LabelSettings_nwf26"]
-font_size = 35
+font_size = 45
 font_color = Color(1, 0.7411765, 0, 1)
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
@@ -46,6 +44,12 @@ content_margin_left = 72.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7l570"]
+font_size = 25
+font_color = Color(0.9254902, 0.9098039, 0.101960786, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
 
 [node name="LevelSelect" type="Node3D" unique_id=2110132494]
 script = ExtResource("1_esh0k")
@@ -92,7 +96,7 @@ theme_override_constants/margin_bottom = 25
 [node name="ExitBtn" type="TextureButton" parent="CanvasLayer/MarginContainer" unique_id=315599497]
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_0pojg")
-texture_pressed = SubResource("AtlasTexture_668k5")
+texture_pressed = SubResource("AtlasTexture_wnyoo")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/ExitBtn" unique_id=441056521]
 layout_mode = 0
@@ -130,6 +134,8 @@ expand_mode = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -11.305)
 text = "Level Select"
 label_settings = SubResource("LabelSettings_nwf26")
 horizontal_alignment = 2
@@ -142,10 +148,21 @@ size_flags_vertical = 1
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 54)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kdu0b")
-text = "Level Description text goes here! Maybe even the entire text of the mission objectives and some quest lore extras for fun. Maybe looking like an RFP quotation request?"
 label_settings = ExtResource("7_soppy")
 horizontal_alignment = 2
 autowrap_mode = 2
+
+[node name="EraseLabel" type="Label" parent="CanvasLayer" unique_id=428050697]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -642.0
+offset_top = 9.0
+offset_right = -349.0
+offset_bottom = 44.0
+grow_horizontal = 0
+text = "Press 'Del' to reset highlighted level!"
+label_settings = SubResource("LabelSettings_7l570")
 
 [node name="panorama_sphere" parent="." unique_id=298437647 instance=ExtResource("5_335hl")]
 transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0, 0)

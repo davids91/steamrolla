@@ -108,7 +108,7 @@ region = Rect2(382.025, 258, 128, 32)
 atlas = ExtResource("7_vgkag")
 region = Rect2(253.827, 255.325, 133.757, 70.689)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_n1ttm"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_jnjti"]
 viewport_path = NodePath("SubViewport")
 
 [node name="AsphaltPaver" type="CharacterBody3D" unique_id=1082380962 groups=["RoadworkTool"]]
@@ -178,7 +178,7 @@ script = ExtResource("11_n1ttm")
 
 [node name="DragPrompt" parent="." unique_id=34248506 instance=ExtResource("12_jnjti")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.803, 0)
-texture = SubResource("ViewportTexture_n1ttm")
+texture = SubResource("ViewportTexture_jnjti")
 
 [node name="RefillPrompt" type="Label3D" parent="." unique_id=1204376558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.072967, -3.3065367)

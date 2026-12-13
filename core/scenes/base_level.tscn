@@ -131,6 +131,12 @@ light_energy = 0.5
 shadow_enabled = true
 shadow_bias = 0.0
 
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=889718692]
+transform = Transform3D(1, 0, 0, 0, 0.008830747, -0.999961, 0, 0.999961, 0.008830747, 0, 0, 0)
+light_color = Color(1, 1, 0.83137256, 1)
+area_range = 32.0
+area_normalize_energy = false
+
 [node name="PlayerView" parent="." unique_id=1504134869 node_paths=PackedStringArray("cursor") instance=ExtResource("1_0oa8v")]
 transform = Transform3D(0.11978244, 0.54834604, -0.8276284, -0.07854364, 0.8362515, 0.54269177, 0.98968834, 0, 0.14323734, 0, 0, 0)
 visible = true

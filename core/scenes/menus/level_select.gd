@@ -51,9 +51,7 @@ func _load_level_data() -> void:
 		road_chunk.add_child(rating_decor)
 		get_tree().create_timer(
 			rating_delay_sec + randf_range(-1., 1.) * rating_delay_randomness_ratio * rating_delay_sec
-		).timeout.connect(
-			func(): rating_decor.show_rating()
-		)
+		).timeout.connect(func(): if rating_decor: rating_decor.show_rating())
 
 		# Set position of player camera
 		if road_chunk.used_base_dir == coming_from:
@@ -123,7 +121,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected_chunk = $PlayerView.looking_at
 
 	# Erase attribute and user state from selected level
-	if selected_chunk and event.is_action_pressed("debug"):
+	if selected_chunk and event.is_action_pressed("erase"):
 		selected_chunk.reset_user_data()
 		for attr in LevelStructure.level_attribute_list(selected_chunk.used_base_dir):
 			if LevelStructure.level_attribute_present(selected_chunk.used_base_dir, attr):
@@ -157,7 +155,7 @@ func change_scene_to_selected_chunk() -> void:
 	## FIXME (not necessary) This requires some extra code to be a valid use of threaded loading
 	#if not packed_scene: push_error("level select got a null selected scene. ignoring.")
 	SceneManager.change_scene_to_file(scenes[selected_chunk])
-	Music.stop_music()
+	Music.stop_music(3.)
 
 func _on_exit_btn_pressed() -> void:
 	SceneManager.return_to_title_screen()

@@ -1,7 +1,7 @@
 class_name OrbitCamera3D extends Node3D
 
 @export var orbit_speed: float = 0.005
-@export var zoom_speed: float = 0.5
+@export var zoom_speed: float = 5.
 @export var panning_speed: float = 0.01
 
 @onready var _camera_3d: Camera3D = %Camera3D
