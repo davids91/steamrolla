@@ -127,7 +127,7 @@ Milicen:
 - Base of Level complete panel[WIP]
 
 Tarnished Moth:
-- Statue(WIP)
+- Statue
 - Music Handler( With fade in, fade out and overlapping music)
 - Scene manager (for scene transitions)
 - Bugfix for compactor motion calculation error
