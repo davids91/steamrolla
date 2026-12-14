@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cmh8fbm0w512a"]
+
+[ext_resource type="Material" uid="uid://du6t7hm1vyr24" path="res://models/sparrow/sparrow.tres" id="1_hikyj"]
+[ext_resource type="ArrayMesh" uid="uid://i5jy2kn46ses" path="res://props/sparrow-flying-mesh.tres" id="1_pe8ir"]
+
+[sub_resource type="Curve" id="Curve_4udow"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 999.99994, 0, 1, Vector2(0.2, 200), 0.0, 0.0, 0, 0, Vector2(0.4, -200), 0.0, 0.0, 0, 0, Vector2(0.6, 40), 0.0, 0.0, 0, 0, Vector2(0.8, -40), 0.0, 0.0, 0, 0, Vector2(1, 0), 200.00002, 0.0, 1, 0]
+point_count = 6
+metadata/_snap_enabled = true
+
+[sub_resource type="Curve" id="Curve_jamg2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(2e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(0.75, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 7
+metadata/_snap_enabled = true
+metadata/_snap_count = 24
+
+[node name="sparrow-murmuration" type="Node3D" unique_id=2071007368]
+
+[node name="sparrow-particles" type="CPUParticles3D" parent="." unique_id=1062391223]
+material_override = ExtResource("1_hikyj")
+amount = 16
+lifetime = 30.0
+preprocess = 30.0
+mesh = ExtResource("1_pe8ir")
+emission_shape = 1
+emission_sphere_radius = 2.0
+particle_flag_align_y = true
+particle_flag_rotate_y = true
+direction = Vector3(0, 0, -1)
+spread = 7.5
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.4
+tangential_accel_min = 10000.0
+tangential_accel_max = 10000.0
+tangential_accel_curve = SubResource("Curve_4udow")
+scale_amount_min = 0.02
+scale_amount_max = 0.02
+scale_amount_curve = SubResource("Curve_jamg2")
