@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cogjeymyiq7xp"]
+
+[ext_resource type="PackedScene" uid="uid://wcv771b3mygb" path="res://models/sparrow/sparrows.gltf" id="1_jem3j"]
+[ext_resource type="Material" uid="uid://du6t7hm1vyr24" path="res://models/sparrow/sparrow.tres" id="2_00dge"]
+
+[node name="sparrows" unique_id=1383562561 instance=ExtResource("1_jem3j")]
+
+[node name="OGBirb" parent="." index="0" unique_id=503036794]
+surface_material_override/0 = ExtResource("2_00dge")
+
+[node name="Perched" parent="." index="1" unique_id=2057828498]
+surface_material_override/0 = ExtResource("2_00dge")
+
+[node name="Flying" parent="." index="2" unique_id=1312442312]
+surface_material_override/0 = ExtResource("2_00dge")
