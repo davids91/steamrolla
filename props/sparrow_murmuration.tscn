@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmh8fbm0w512a"]
 
 [ext_resource type="Material" uid="uid://du6t7hm1vyr24" path="res://models/sparrow/sparrow.tres" id="1_hikyj"]
+[ext_resource type="Script" uid="uid://d3v6ouxmyut5t" path="res://props/sparrow_murmuration.gd" id="1_jn0cu"]
 [ext_resource type="ArrayMesh" uid="uid://i5jy2kn46ses" path="res://props/sparrow-flying-mesh.tres" id="1_pe8ir"]
 
 [sub_resource type="Curve" id="Curve_4udow"]
@@ -16,12 +17,15 @@ metadata/_snap_enabled = true
 metadata/_snap_count = 24
 
 [node name="sparrow-murmuration" type="Node3D" unique_id=2071007368]
+script = ExtResource("1_jn0cu")
 
 [node name="sparrow-particles" type="CPUParticles3D" parent="." unique_id=1062391223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16)
 material_override = ExtResource("1_hikyj")
 amount = 16
 lifetime = 30.0
 preprocess = 30.0
+local_coords = true
 mesh = ExtResource("1_pe8ir")
 emission_shape = 1
 emission_sphere_radius = 2.0
