@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://lque6ovepm7e"]
+
+[ext_resource type="PackedScene" uid="uid://2m587lctfqdl" path="res://models/fountain.gltf" id="1_tmbfb"]
+[ext_resource type="Material" uid="uid://cm7joexh3mcf7" path="res://materials/fountain.tres" id="2_ye1be"]
+
+[node name="fountain" unique_id=463083348 instance=ExtResource("1_tmbfb")]
+
+[node name="Fountain" parent="." index="0" unique_id=1154630410]
+surface_material_override/0 = ExtResource("2_ye1be")
