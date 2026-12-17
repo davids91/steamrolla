@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dk083txh2k8a4"]
+
+[ext_resource type="PackedScene" uid="uid://lhd2dv7ucja6" path="res://models/rocks/rock6.gltf" id="1_vdgdn"]
+[ext_resource type="Material" uid="uid://djdfq4aoybl88" path="res://materials/rocks/rock1.tres" id="2_w0t8c"]
+
+[node name="rock6" unique_id=1100939989 instance=ExtResource("1_vdgdn")]
+
+[node name="HiPoly_005" parent="." index="0" unique_id=745620066]
+surface_material_override/0 = ExtResource("2_w0t8c")
