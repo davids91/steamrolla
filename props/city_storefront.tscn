@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bib4i3tlkdvl"]
+
+[ext_resource type="PackedScene" uid="uid://bydl3l5e3l8ei" path="res://models/building_mateo.gltf" id="1_bytpn"]
+[ext_resource type="Material" uid="uid://cf2ngj02plug0" path="res://materials/building-roof-material.tres" id="2_x7w3u"]
+[ext_resource type="Material" uid="uid://itb2j3ws4kgu" path="res://materials/building-windows-material.tres" id="3_7xaiv"]
+[ext_resource type="Material" uid="uid://cqqoa2t3kyexr" path="res://materials/concrete.tres" id="4_gb2dy"]
+[ext_resource type="Material" uid="uid://vtaurra3bfgh" path="res://materials/house-roof-1.tres" id="5_form8"]
+[ext_resource type="Material" uid="uid://dsc01bqoqvnk7" path="res://materials/house-siding-1.tres" id="6_k3h1a"]
+[ext_resource type="Material" uid="uid://o7whn2385w7g" path="res://materials/suburban-house-material.tres" id="7_w6ro2"]
+[ext_resource type="Material" uid="uid://lvv55caquwgt" path="res://materials/vines.tres" id="8_1ahf3"]
+
+[node name="building_mateo" unique_id=1129568062 instance=ExtResource("1_bytpn")]
+
+[node name="Building" parent="." index="0" unique_id=852467804]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+surface_material_override/1 = ExtResource("2_x7w3u")
+surface_material_override/2 = ExtResource("3_7xaiv")
+surface_material_override/3 = ExtResource("4_gb2dy")
+surface_material_override/4 = ExtResource("5_form8")
+surface_material_override/5 = ExtResource("5_form8")
+surface_material_override/6 = ExtResource("6_k3h1a")
+surface_material_override/7 = ExtResource("7_w6ro2")
+
+[node name="Railings" parent="." index="1" unique_id=483843586]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="Vines" parent="." index="2" unique_id=1648170117]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+cast_shadow = 0
+surface_material_override/0 = ExtResource("8_1ahf3")

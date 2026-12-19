@@ -1,0 +1,28 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://lvv55caquwgt"]
+
+[sub_resource type="Gradient" id="Gradient_5atok"]
+offsets = PackedFloat32Array(0, 0.85193133)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ek8mu"]
+noise_type = 2
+seed = 25
+frequency = 0.0144
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pkk0l"]
+width = 256
+height = 128
+noise = SubResource("FastNoiseLite_ek8mu")
+color_ramp = SubResource("Gradient_5atok")
+seamless = true
+in_3d_space = true
+seamless_blend_skirt = 0.116
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0.26878193, 0.7412133, 0.41408992, 1)
+albedo_texture = SubResource("NoiseTexture2D_pkk0l")
+roughness = 0.76
+uv1_triplanar = true
