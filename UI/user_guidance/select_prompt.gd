@@ -8,7 +8,7 @@ var arrows: Dictionary[RoadworkTool, UIArrow] = {}
 
 var exit_tween: Tween
 func fulfilled() -> void:
-	if exit_tween: return
+	if exit_tween or not visible: return
 	LevelStructure.level_attribute_store("tutorials", "select")
 	exit_tween = create_tween()
 	for arrow in arrows.values():

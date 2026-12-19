@@ -26,7 +26,10 @@ func _process(delta: float) -> void:
 
 @onready var tool_selected: bool = false
 func _on_tool_controller_tool_switch(from: RoadworkTool, to: RoadworkTool) -> void:
-	if not tool_selected and to != null: # Display exit prompt when a tool is actually activated
+	if( # Display exit prompt when a relevant tool is actually activated
+		not tool_selected and to != null
+		and to.controlled_by == RoadworkTool.ControlMethods.PILOTED
+	):
 		# Only display after positioning is set to true
 		if not LevelStructure.level_attribute_present("tutorials", "position"):
 			to.work_toggled.connect(

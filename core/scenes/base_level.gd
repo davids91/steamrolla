@@ -10,6 +10,7 @@ extends Node3D
 
 @onready var base_dir: String = LevelStructure.get_base_dir_for_scene(self)
 @onready var deployed_tools: Array[ToolPanel.Tools] = []
+@onready var drag_prompt_cleared: bool = false
 func _ready() -> void:
 	# Start background music
 	#FIXME: starting music right afte `Music.stop_music()` doesn't work, need to work until fadeout is finished
@@ -52,6 +53,14 @@ func _ready() -> void:
 	$HUD.base_dir = base_dir
 	$HUD.set_objectives(level_objectives, level_objective_photos)
 	if get_node_or_null("%SelectPrompt") and get_node_or_null("ToolController"):
+		if(
+			$ToolController.tool_nodes.has(ToolPanel.Tools.PAVER)
+			and $ToolController.tool_nodes[ToolPanel.Tools.PAVER].has_node("DragPrompt")
+		):
+			$ToolController.tool_nodes[ToolPanel.Tools.PAVER].get_node("DragPrompt").fulfilled.connect(
+				func(): drag_prompt_cleared = true
+			)
+		else: %SelectPrompt.visible = true
 		var tools: Array[RoadworkTool] = []
 		for t in $ToolController.get_children():
 			if t is RoadworkTool and t.controlled_by != RoadworkTool.ControlMethods.DRAGGED:
@@ -174,3 +183,7 @@ func _on_runway_payload_entered(tool: RoadworkTool) -> void:
 		): tool.get_node("OrbitCamera").transition_to($PlayerView)
 		deployed_tools.erase(tool.tool_enum)
 		$ToolController.select_tool(ToolPanel.Tools.UNKNOWN)
+
+
+func _on_tool_controller_tool_switch(_from: RoadworkTool, to: RoadworkTool) -> void:
+	if to == null and drag_prompt_cleared: $%SelectPrompt.visible = true

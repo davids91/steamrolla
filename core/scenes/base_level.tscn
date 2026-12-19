@@ -159,6 +159,7 @@ z_index = 500
 
 [node name="SelectPrompt" parent="HUD" unique_id=1658618985 node_paths=PackedStringArray("view") instance=ExtResource("8_0oa8v")]
 unique_name_in_owner = true
+visible = false
 position = Vector2(569, 332)
 view = NodePath("../../PlayerView")
 
@@ -272,6 +273,7 @@ debug_color = Color(0.7, 0, 0.011666489, 0.41960785)
 [connection signal="exit_tool" from="HUD" to="ToolController" method="_on_hud_exit_tool"]
 [connection signal="objective_completed" from="HUD" to="." method="_on_hud_objective_completed"]
 [connection signal="selected" from="HUD" to="ToolController" method="select_tool"]
+[connection signal="tool_switch" from="ToolController" to="." method="_on_tool_controller_tool_switch"]
 [connection signal="tool_switch" from="ToolController" to="HUD" method="_on_tool_controller_tool_switch"]
 [connection signal="tool_switch" from="ToolController" to="HUD/SelectPrompt" method="_on_tool_controller_tool_switch"]
 [connection signal="tool_switch" from="ToolController" to="HUD/ExitPrompt" method="_on_tool_controller_tool_switch"]
