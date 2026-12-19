@@ -118,7 +118,7 @@ func _process(delta: float) -> void:
 			# Check for asphalt state objective completion
 			if get_node_or_null("%AsphaltProgress"):
 				%AsphaltProgress.value = level.accepted_asphalt_deviation / max(road_chunk.get_deviation_from_target(), 0.001)
-			if road_chunk.is_state_in_target() and not is_completed("asphalt_done"):
+			if objective_names.has("asphalt_done") and not is_completed("asphalt_done") and road_chunk.is_state_in_target():
 				LevelStructure.level_attribute_store(used_base_dir, "asphalt_done")
 				set_completed("asphalt_done")
 

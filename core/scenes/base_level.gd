@@ -55,7 +55,7 @@ func _ready() -> void:
 	if get_node_or_null("%SelectPrompt") and get_node_or_null("ToolController"):
 		if(
 			$ToolController.tool_nodes.has(ToolPanel.Tools.PAVER)
-			and $ToolController.tool_nodes[ToolPanel.Tools.PAVER].has_node("DragPrompt")
+			and ($ToolController.tool_nodes[ToolPanel.Tools.PAVER]).has_node("DragPrompt")
 		):
 			$ToolController.tool_nodes[ToolPanel.Tools.PAVER].get_node("DragPrompt").fulfilled.connect(
 				func(): drag_prompt_cleared = true

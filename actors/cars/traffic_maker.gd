@@ -4,6 +4,7 @@ extends Node3D
 ## Function to overwrite for traffic generation
 func launch_car() -> Node: return null
 
+@export var initial_delay_sec: float = 2. + 2. * randf_range(-cars_frequency_variance_percentage, cars_frequency_variance_percentage)
 @export var continous_stream: bool = false
 @export var is_active: bool = true
 @export var cars_per_minute: float = 5.
@@ -22,7 +23,7 @@ func _attach_successor_summon_script(to: Node) -> void:
 		_attach_successor_summon_script(successor)
 	)
 
-@onready var time_to_launch_car_sec: float = _sample_time_to_next_car_sec()
+@onready var time_to_launch_car_sec: float = _sample_time_to_next_car_sec() + initial_delay_sec
 @onready var stop_timing: bool = false
 func _process(delta: float) -> void:
 	time_to_launch_car_sec -= delta

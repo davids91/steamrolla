@@ -31,7 +31,7 @@ func _on_asphalt_detector_body_exited(body: Node3D) -> void:
 
 func _ready() -> void:
 	# Only keep smoke particles on desktop
-	if not (OS.has_feature("windows") or OS.has_feature("x11") or OS.has_feature("macos")):
+	if not (OS.has_feature("windows") or OS.has_feature("linux") or OS.has_feature("macos")):
 		$Steam.queue_free()
 
 @export var wheel_rotation_multiplier: float = 0.01

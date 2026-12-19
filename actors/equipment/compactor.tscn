@@ -481,7 +481,7 @@ stiffness = 0.1
 metadata/_custom_type_script = "uid://bpfus5xg6xcga"
 
 [node name="ThighL" type="Node3D" parent="SpinnyPart/Bloke/metarig/Skeleton3D" unique_id=1884936789]
-transform = Transform3D(0.9840427, 0.17677727, -0.020277293, 0.15041591, -0.76554495, 0.6255535, 0.09506043, -0.6186202, -0.77991927, 0.08828266, 2.7031457, -0.7716587)
+transform = Transform3D(0.9840427, 0.17677727, -0.020277293, 0.15041591, -0.76554495, 0.6255535, 0.09506043, -0.6186202, -0.77991927, 0.08828266, 2.7031457, -0.77165866)
 top_level = true
 script = ExtResource("2_lekfh")
 bone_name = "thigh.L"
@@ -497,7 +497,7 @@ stiffness = 0.1
 metadata/_custom_type_script = "uid://bpfus5xg6xcga"
 
 [node name="PelvisR" type="Node3D" parent="SpinnyPart/Bloke/metarig/Skeleton3D" unique_id=1225862099]
-transform = Transform3D(-0.1909097, -0.6094371, 0.769506, 0.5795121, 0.5627553, 0.5894674, -0.7922872, 0.558473, 0.24574077, -0.7993466, 2.7153864, -1.8691785)
+transform = Transform3D(-0.1909097, -0.6094371, 0.769506, 0.5795121, 0.5627553, 0.5894674, -0.7922872, 0.558473, 0.24574077, -0.79934657, 2.7153864, -1.8691785)
 top_level = true
 script = ExtResource("2_lekfh")
 bone_name = "pelvis.R"

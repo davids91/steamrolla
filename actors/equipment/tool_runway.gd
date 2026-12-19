@@ -13,7 +13,7 @@ signal payload_entered(tool: RoadworkTool)
 func ready_to_deploy() -> bool:
 	return tool_selected_to_deploy != null
 
-@export var runway_drag_guard_length_sec: float = 1.
+@export var runway_drag_guard_length_sec: float = 0.5
 var tool_selected_to_deploy: RoadworkTool
 var dragged_tool_exiting: bool = false
 func call_twice_to_deploy(tool: RoadworkTool) -> void:
@@ -21,9 +21,7 @@ func call_twice_to_deploy(tool: RoadworkTool) -> void:
 		following = tool_selected_to_deploy
 		player_view.cursor.visible = false
 		can_drag_runway = false
-		get_tree().create_timer(runway_drag_guard_length_sec).timeout.connect(
-			func(): can_drag_runway = true
-		)
+		get_tree().create_timer(runway_drag_guard_length_sec).timeout.connect(func(): can_drag_runway = true)
 	elif parked_tools.has(tool): # Select tool for deployment if it isn't already
 		if tool.controlled_by == RoadworkTool.ControlMethods.DRAGGED:
 			dragged_tool_exiting = true
@@ -63,9 +61,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if following == $OriginalPositionMarker and not locked_view:
 				locked_view = true
 				player_view.lock_view(self, true)
-		elif locked_view:
-			locked_view = false
-			player_view.lock_view(self, false)
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and locked_view:
+		locked_view = false
+		player_view.lock_view(self, false)
 
 func _ready() -> void:
 	$OriginalPositionMarker.global_position = global_position
@@ -119,7 +117,10 @@ func _physics_process(_delta: float) -> void:
 
 		# Set Vertical trajectory of the runway
 		var y_to_follow: float = 0.
-		if following.get_parent() is PlayerView and following.get_parent().looking_at is RoadChunk:
+		if(
+			(following.get_parent() is PlayerView and following.get_parent().looking_at is RoadChunk)
+			or(following is RoadworkTool)
+		):
 			y_to_follow = following.global_position.y
 		target_global_position.y = (
 			y_to_follow
@@ -189,6 +190,7 @@ func _on_proximity_detector_body_entered(body: Node3D) -> void:
 		tools_in_proximity.push_back(body)
 
 func _on_proximity_detector_body_exited(body: Node3D) -> void:
+	_on_deployment_area_body_exited(body)
 	# Do not erase the tool from proximity if it's the one selected
 	if body is RoadworkTool and body != tool_selected_to_deploy:
 		tools_in_proximity.erase(body)

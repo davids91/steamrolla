@@ -315,7 +315,7 @@ max_distance = 500.0
 
 [node name="CrashSoundBoom" type="AudioStreamPlayer3D" parent="." unique_id=1197756126]
 stream = SubResource("AudioStreamRandomizer_gnjih")
-volume_db = 30.0
+volume_db = 10.0
 max_distance = 100.0
 
 [node name="CrashSoundCrunch" type="AudioStreamPlayer3D" parent="." unique_id=61193905]

@@ -3,15 +3,16 @@ extends RigidBody3D
 
 signal finished()
 
+@export var upward_velocity_bump: float = 0.95
 @export var trajectory_crash_velo_multiplier: float = 3.81
 @export var trajectory_crash_angle_multiplier: float = 5.
 func _ready() -> void:
 	# Only keep smoke particles on desktop
-	if not (OS.has_feature("windows") or OS.has_feature("x11") or OS.has_feature("macos")):
+	if not (OS.has_feature("windows") or OS.has_feature("linux") or OS.has_feature("macos")):
 		$SmokeParticles.queue_free()
 
 	$CarBody.set_surface_override_material(0, $CarBody.get_active_material(0).duplicate())
-	constant_force = global_basis.z * force_strength
+	constant_force = global_basis.z * force_strength + Vector3(0., upward_velocity_bump, 0.)
 	if trajectory != null and pivot != null:
 		large_velocity_dot_threshold_for_crash /= trajectory_crash_angle_multiplier
 		mid_velocity_dot_threshold_for_crash /= trajectory_crash_angle_multiplier

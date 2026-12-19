@@ -89,8 +89,7 @@ func _process(delta: float) -> void:
 			is_pouring = false
 		$ContinousSound.stop()
 
-@export var forward_collision_dampening: float = 0.95
-@export var velocity_bump: float = 0.95
+@export var upward_velocity_bump: float = 0.95
 @onready var original_speed: float = speed
 func _physics_process(delta: float) -> void:
 	super(delta)
@@ -101,7 +100,7 @@ func _physics_process(delta: float) -> void:
 
 	# Bump front when something is in front
 	if $ForwardShapeCast.is_colliding() and not is_reversing:
-		velocity.y += velocity_bump
+		velocity.y += upward_velocity_bump
 
 	# Set truck angle based on inclination
 	var floor_raycast_point: Vector3

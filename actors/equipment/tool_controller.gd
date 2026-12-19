@@ -180,7 +180,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			event.button_index == MOUSE_BUTTON_LEFT
 			and tool_nodes.has(active_tool)
 			and tool_nodes[active_tool].controlled_by == RoadworkTool.ControlMethods.DRAGGED
-			and (not runway or runway.tool_selected_to_deploy == null)
+			and (
+				not runway or runway.tool_selected_to_deploy == null
+				or runway.tool_selected_to_deploy.controlled_by == RoadworkTool.ControlMethods.DRAGGED
+			)
 		): select_tool(ToolPanel.Tools.UNKNOWN)
 
 	# Handle releasing the payload

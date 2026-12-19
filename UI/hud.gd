@@ -42,8 +42,7 @@ func _on_exit_btn_pressed() -> void:
 			not level_completed
 			or not get_node_or_null("LevelCompletePanel")
 			or not $LevelCompletePanel.visible)
-	):
-		exit_tool.emit()
+	): exit_tool.emit()
 	else: exit_scene.emit()
 
 var level_completed: bool = false
