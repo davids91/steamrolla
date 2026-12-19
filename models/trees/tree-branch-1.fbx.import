@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ddnu57vcwu1lm"
+uid="uid://baasmghljprrh"
 path="res://.godot/imported/tree-branch-1.fbx-c46f0d330d6c679f17fb25af4d7f4fd1.scn"
 
 [deps]
@@ -30,7 +30,7 @@ meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
 skins/use_named_skins=true
-animation/import=false
+animation/import=true
 animation/fps=30
 animation/trimming=true
 animation/remove_immutable_tracks=true
@@ -42,5 +42,5 @@ materials/extract_path=""
 _subresources={}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
-fbx/embedded_image_handling=0
+fbx/embedded_image_handling=1
 fbx/naming_version=2
