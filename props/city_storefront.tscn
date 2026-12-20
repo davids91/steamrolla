@@ -12,7 +12,6 @@
 [node name="building_mateo" unique_id=1129568062 instance=ExtResource("1_bytpn")]
 
 [node name="Building" parent="." index="0" unique_id=852467804]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 surface_material_override/1 = ExtResource("2_x7w3u")
 surface_material_override/2 = ExtResource("3_7xaiv")
 surface_material_override/3 = ExtResource("4_gb2dy")
@@ -21,10 +20,6 @@ surface_material_override/5 = ExtResource("5_form8")
 surface_material_override/6 = ExtResource("6_k3h1a")
 surface_material_override/7 = ExtResource("7_w6ro2")
 
-[node name="Railings" parent="." index="1" unique_id=483843586]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
-
 [node name="Vines" parent="." index="2" unique_id=1648170117]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 cast_shadow = 0
 surface_material_override/0 = ExtResource("8_1ahf3")
