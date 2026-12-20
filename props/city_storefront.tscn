@@ -19,16 +19,16 @@
 
 [node name="building_mateo" unique_id=1129568062 instance=ExtResource("1_bytpn")]
 
-[node name="Building" parent="." index="0" unique_id=29059769]
+[node name="Building" parent="." index="0" unique_id=1231718317]
 surface_material_override/1 = ExtResource("2_x7w3u")
 surface_material_override/2 = ExtResource("3_7xaiv")
 surface_material_override/3 = ExtResource("4_gb2dy")
 surface_material_override/4 = ExtResource("5_form8")
-surface_material_override/5 = ExtResource("5_form8")
+surface_material_override/5 = ExtResource("8_form8")
 surface_material_override/6 = ExtResource("6_k3h1a")
 surface_material_override/7 = ExtResource("7_w6ro2")
 
-[node name="GarageLight" parent="." index="1" unique_id=1066742007]
+[node name="GarageLight" parent="." index="1" unique_id=443399364]
 surface_material_override/0 = ExtResource("8_form8")
 
 [node name="Signage" type="Label3D" parent="." index="3" unique_id=876942179]
@@ -51,37 +51,37 @@ text = "items  |  doodads  |  decor  |  imports"
 outline_size = 4
 line_spacing = -12.5
 
-[node name="ShelfTable" parent="." index="5" unique_id=595323548]
+[node name="ShelfTable" parent="." index="5" unique_id=1398952190]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="ShelfTable_001" parent="." index="6" unique_id=1325602794]
+[node name="ShelfTable_001" parent="." index="6" unique_id=154840475]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="ShelfTable_002" parent="." index="7" unique_id=1191581679]
+[node name="ShelfTable_002" parent="." index="7" unique_id=1903709700]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="ShelfTable_003" parent="." index="8" unique_id=1024885576]
+[node name="ShelfTable_003" parent="." index="8" unique_id=1906146969]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="ShelfTable_004" parent="." index="9" unique_id=943905565]
+[node name="ShelfTable_004" parent="." index="9" unique_id=1607302425]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Shelves" parent="." index="10" unique_id=446259779]
+[node name="Shelves" parent="." index="10" unique_id=1197785505]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Shelves_001" parent="." index="11" unique_id=1839214460]
+[node name="Shelves_001" parent="." index="11" unique_id=2075464652]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Shelves_002" parent="." index="12" unique_id=1458403789]
+[node name="Shelves_002" parent="." index="12" unique_id=368085704]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Shelves_003" parent="." index="13" unique_id=1176057602]
+[node name="Shelves_003" parent="." index="13" unique_id=49484333]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Shelves_004" parent="." index="14" unique_id=173859381]
+[node name="Shelves_004" parent="." index="14" unique_id=589755939]
 surface_material_override/0 = ExtResource("9_k3h1a")
 
-[node name="Vines" parent="." index="15" unique_id=2003720329]
+[node name="Vines" parent="." index="15" unique_id=55022400]
 cast_shadow = 0
 surface_material_override/0 = ExtResource("8_1ahf3")
 
