@@ -37,8 +37,10 @@ David:
 - Objective complete sounds
 - Unfinished road tool sound
 - Scenery museum with automated camera walkthrough
-- Traffic level with fountain
+- Traffic level
+- Forest level with a bunch of branches
 - Parking lot starting state image
+- Suburbia level rework with car ramp objective
 - Implementation of objectives: traffic, skeleton, parked cars
 - Parking lot level scene
 - Roundabout level structure
@@ -58,6 +60,7 @@ David:
 - Car alarm getting worse while car is crushed
 - Roller Squeeze sound
 - Conversion from raw images to level designs for various levels
+- Included multiple models as static bodies (rocks, fountain)
 - Integrated UI elements into HUD
 - Minor updates in levels
 - Minor scene and resource misalignment fixes
@@ -80,6 +83,7 @@ McFunkyPants:
 - Office Building with stairs and foundation
 - Open/Closable Dumpster model
 - Crashing car paintjobs
+- A Charm of Sparrows(Sparrow murmulation)
 - Skeleton model
 - Tree branches
 - Crushable Soda cans
@@ -98,9 +102,17 @@ McFunkyPants:
 - Imported Ratrick model
 - Warning messages
 
-APV:
+Tarnished Moth:
 ===
-- Level background stories
+- Storefront building(Buy things here)
+- Statue Model
+- Sparrow model
+- Fountain model
+- Rocks
+- Music Handler( With fade in, fade out and overlapping music)
+- Scene manager (for scene transitions)
+- Bugfix for compactor motion calculation error
+- Various bugfixes
 
 Demi:
 ===
@@ -126,12 +138,9 @@ Milicen:
 - Thumbs up rating graphics
 - Base of Level complete panel[WIP]
 
-Tarnished Moth:
-- Statue
-- Music Handler( With fade in, fade out and overlapping music)
-- Scene manager (for scene transitions)
-- Bugfix for compactor motion calculation error
-- Various bugfixes
+APV:
+===
+- Level background stories
 
 Michael Gunn:
 ===
