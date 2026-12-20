@@ -8,10 +8,18 @@
 [ext_resource type="Material" uid="uid://dsc01bqoqvnk7" path="res://materials/house-siding-1.tres" id="6_k3h1a"]
 [ext_resource type="Material" uid="uid://o7whn2385w7g" path="res://materials/suburban-house-material.tres" id="7_w6ro2"]
 [ext_resource type="Material" uid="uid://lvv55caquwgt" path="res://materials/vines.tres" id="8_1ahf3"]
+[ext_resource type="Material" uid="uid://b82k2hly1fmnl" path="res://materials/aluminum.tres" id="8_form8"]
+[ext_resource type="Material" uid="uid://spmgmd7y678q" path="res://materials/painted_metal.tres" id="9_k3h1a"]
+[ext_resource type="Material" uid="uid://b7mgqap2rcei8" path="res://materials/pop-can.tres" id="11_1ahf3"]
+[ext_resource type="Material" uid="uid://ddsiaak3lbrme" path="res://materials/beer-can.tres" id="12_c86xh"]
+[ext_resource type="Material" uid="uid://cj6g3b5lr0rdt" path="res://materials/soda-can.tres" id="13_fjmvm"]
+[ext_resource type="Material" uid="uid://cvupu4h55xidx" path="res://models/ratrick-opaque-material.tres" id="14_c86xh"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_8f60a"]
 
 [node name="building_mateo" unique_id=1129568062 instance=ExtResource("1_bytpn")]
 
-[node name="Building" parent="." index="0" unique_id=852467804]
+[node name="Building" parent="." index="0" unique_id=29059769]
 surface_material_override/1 = ExtResource("2_x7w3u")
 surface_material_override/2 = ExtResource("3_7xaiv")
 surface_material_override/3 = ExtResource("4_gb2dy")
@@ -20,6 +28,109 @@ surface_material_override/5 = ExtResource("5_form8")
 surface_material_override/6 = ExtResource("6_k3h1a")
 surface_material_override/7 = ExtResource("7_w6ro2")
 
-[node name="Vines" parent="." index="2" unique_id=1648170117]
+[node name="GarageLight" parent="." index="1" unique_id=1066742007]
+surface_material_override/0 = ExtResource("8_form8")
+
+[node name="Signage" type="Label3D" parent="." index="3" unique_id=876942179]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.4751196, 2.2797074, -2.2731035)
+pixel_size = 0.012
+shaded = true
+alpha_cut = 1
+texture_filter = 5
+text = "BUY STUFF HERE"
+outline_size = 6
+line_spacing = -12.5
+
+[node name="Signage2" type="Label3D" parent="." index="4" unique_id=2016427476]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.4751196, 1.9384212, -2.2731035)
+pixel_size = 0.006
+shaded = true
+alpha_cut = 1
+texture_filter = 5
+text = "items  |  doodads  |  decor  |  imports"
+outline_size = 4
+line_spacing = -12.5
+
+[node name="ShelfTable" parent="." index="5" unique_id=595323548]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="ShelfTable_001" parent="." index="6" unique_id=1325602794]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="ShelfTable_002" parent="." index="7" unique_id=1191581679]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="ShelfTable_003" parent="." index="8" unique_id=1024885576]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="ShelfTable_004" parent="." index="9" unique_id=943905565]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Shelves" parent="." index="10" unique_id=446259779]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Shelves_001" parent="." index="11" unique_id=1839214460]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Shelves_002" parent="." index="12" unique_id=1458403789]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Shelves_003" parent="." index="13" unique_id=1176057602]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Shelves_004" parent="." index="14" unique_id=173859381]
+surface_material_override/0 = ExtResource("9_k3h1a")
+
+[node name="Vines" parent="." index="15" unique_id=2003720329]
 cast_shadow = 0
 surface_material_override/0 = ExtResource("8_1ahf3")
+
+[node name="Poster" type="MeshInstance3D" parent="." index="16" unique_id=1197556984]
+transform = Transform3D(0.99948967, -0.03194423, 0, 0.03194423, 0.99948967, 0, 0, 0, 1, -3.2675462, 1.7461472, -5.6556296)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("11_1ahf3")
+
+[node name="Poster2" type="MeshInstance3D" parent="." index="17" unique_id=475458152]
+transform = Transform3D(0.7699331, 0.01014816, 0, -0.010142312, 0.7694894, 0.026136773, 0.0003444677, -0.0261345, 0.7695562, -2.071027, 1.8779824, -5.6586976)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("12_c86xh")
+
+[node name="Poster3" type="MeshInstance3D" parent="." index="18" unique_id=1073613847]
+transform = Transform3D(0.76999515, 0.0027137017, -0.0002525056, -0.0027035666, 0.76955163, 0.02613556, 0.00034446773, -0.026134508, 0.76955634, -0.4268366, 1.6212641, -5.6586976)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("12_c86xh")
+
+[node name="Poster4" type="MeshInstance3D" parent="." index="19" unique_id=708368305]
+transform = Transform3D(1.1799924, 0.004158658, -0.00038695658, -0.0041431277, 1.1793127, 0.040051896, 0.00052788557, -0.040050287, 1.17932, -1.469013, 1.6272472, -5.6593113)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("13_fjmvm")
+
+[node name="Poster5" type="MeshInstance3D" parent="." index="20" unique_id=1731904675]
+transform = Transform3D(0.59999996, 0, 0, 0, 0.59999996, 0, 0, 0, 0.6, -1.0525444, 1.9644825, -5.6593113)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("14_c86xh")
+
+[node name="Poster6" type="MeshInstance3D" parent="." index="21" unique_id=148958903]
+transform = Transform3D(-0.99948967, 0.03194423, 8.742278e-08, 0.03194423, 0.99948967, 0, -8.737816e-08, 2.7926532e-09, -1, -0.8637382, 1.7280018, -5.7263217)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("11_1ahf3")
+
+[node name="Poster7" type="MeshInstance3D" parent="." index="22" unique_id=1763305246]
+transform = Transform3D(-0.7699331, -0.010148158, 6.739854e-08, -0.010142311, 0.7694895, 0.02613678, -0.00034453504, 0.026134506, -0.76955634, -3.354712, 1.8461685, -5.7232537)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("12_c86xh")
+
+[node name="Poster8" type="MeshInstance3D" parent="." index="23" unique_id=1553973502]
+transform = Transform3D(-0.76999515, -0.0027137045, 0.00025257282, -0.0027035666, 0.7695515, 0.026135556, -0.00034453504, 0.026134508, -0.7695563, -0.8686048, 0.77661276, -5.7527924)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("12_c86xh")
+
+[node name="Poster9" type="MeshInstance3D" parent="." index="24" unique_id=1148175022]
+transform = Transform3D(-1.1799924, -0.0041586612, 0.00038705967, -0.0041431277, 1.1793128, 0.0400519, -0.00052798877, 0.04005029, -1.1793201, -2.2213202, 1.6091019, -5.72264)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("13_fjmvm")
+
+[node name="Poster10" type="MeshInstance3D" parent="." index="25" unique_id=1304559082]
+transform = Transform3D(-0.59999996, 0, 5.2453668e-08, 0, 0.59999996, 0, -5.2453665e-08, 0, -0.6, -3.486386, 0.8532238, -5.7683744)
+mesh = SubResource("QuadMesh_8f60a")
+surface_material_override/0 = ExtResource("14_c86xh")
