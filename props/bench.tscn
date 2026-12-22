@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dkv0d6js1n83"]
+
+[ext_resource type="PackedScene" uid="uid://bgbbf4hte25d1" path="res://models/bench.fbx" id="1_pr883"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kdu0b"]
+size = Vector3(20, 7, 5)
+
+[node name="bench" unique_id=203693333 instance=ExtResource("1_pr883")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=1588062662]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=229557187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -2)
+shape = SubResource("BoxShape3D_kdu0b")
+
+[node name="back" parent="." index="1" unique_id=1971201113]
+transform = Transform3D(100, 0, 0, 0, 96.59258, 25.88191, 0, -25.88191, 96.59258, 0, 4.25, -3.75)
+
+[node name="legs" parent="." index="2" unique_id=938509002]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 3, 0)
+
+[node name="legs_002" parent="." index="3" unique_id=1108047080]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 3, 0)
+
+[node name="legs_004" parent="." index="4" unique_id=1697961372]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 3, 0)
+
+[node name="seat" parent="." index="5" unique_id=559776672]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 3, 0)
